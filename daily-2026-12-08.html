@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI総合研究機構 一日レポート — 2026年12月8日</title>
+<style>
+  :root{
+    --bg:#F4F6F9; --surface:#FFFFFF; --surface-2:#FAFBFD;
+    --ink:#12161C; --ink-2:#4A5563; --ink-3:#8794A3;
+    --line:#E4E9F0; --line-2:#EFF3F7;
+    --brand:#3D5AFE; --brand-2:#6B7BFF; --brand-soft:#EEF1FF;
+    --amber:#E8912D; --amber-soft:#FFF5E8;
+    --up:#0E9F6E; --down:#E02424;
+    --slate:#526480; --slate-soft:#F1F5FA;
+    --purple:#7A4EBF; --purple-soft:#F3EEFB;
+    --sh-1:0 1px 2px rgba(16,24,40,.04), 0 1px 3px rgba(16,24,40,.05);
+    --sh-2:0 2px 4px rgba(16,24,40,.04), 0 8px 20px rgba(16,24,40,.06);
+    --sh-3:0 4px 8px rgba(16,24,40,.04), 0 16px 36px rgba(16,24,40,.08);
+    --r:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
+  body{
+    background:
+      radial-gradient(1200px 500px at 12% -8%, rgba(61,90,254,.07), transparent 60%),
+      radial-gradient(900px 420px at 92% -4%, rgba(232,145,45,.07), transparent 60%),
+      linear-gradient(180deg,#F7F9FC 0%, var(--bg) 42%);
+    background-attachment:fixed;
+    color:var(--ink);
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",YuGothic,"Meiryo",system-ui,-apple-system,sans-serif;
+    line-height:1.85;-webkit-font-smoothing:antialiased;padding:22px 15px 60px;
+  }
+  .wrap{max-width:800px;margin:0 auto;}
+  .mono{font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;letter-spacing:-.01em;}
+  section[id],.item[id],div[id]{scroll-margin-top:14px;}
+
+  .mast{background:linear-gradient(165deg,#FFFFFF 0%, #FDFDFF 55%, #FAFBFF 100%);
+    border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh-3);
+    padding:30px 30px 26px;position:relative;overflow:hidden;}
+  .mast::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;
+    background:linear-gradient(90deg,var(--brand) 0%, var(--brand-2) 32%, var(--amber) 78%, #F5C87A 100%);}
+  .mast::after{content:"";position:absolute;top:-90px;right:-70px;width:280px;height:280px;border-radius:50%;
+    background:radial-gradient(circle,rgba(61,90,254,.07),transparent 66%);pointer-events:none;}
+  .topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+  .brandtag{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:800;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--brand);background:var(--brand-soft);
+    border:1px solid rgba(61,90,254,.16);border-radius:999px;padding:5px 13px;}
+  .brandtag i{width:5px;height:5px;border-radius:50%;background:var(--brand);display:inline-block;
+    box-shadow:0 0 0 3px rgba(61,90,254,.16);font-style:normal;}
+  .date{font-size:12.5px;color:var(--ink-3);font-weight:600;}
+  h1.hello{font-size:31px;font-weight:800;line-height:1.34;letter-spacing:-.022em;margin-top:20px;
+    background:linear-gradient(140deg,#11151B 0%, #2C3949 62%, #46586E 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;}
+  .sub-hello{color:var(--ink-2);font-size:13.5px;margin-top:11px;}
+
+  .three{list-style:none;margin-top:22px;}
+  .three li{display:flex;gap:15px;padding:15px 0;border-top:1px solid var(--line-2);}
+  .three li:first-child{border-top:1.5px solid var(--line);}
+  .kw{flex:none;width:88px;padding-top:2px;font-family:ui-monospace,Menlo,monospace;
+    font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);}
+  a.kw-link{text-decoration:none;color:var(--amber);border-bottom:1px dashed rgba(232,145,45,.45);
+    padding-bottom:1px;transition:color .14s,border-color .14s;}
+  a.kw-link:hover{color:var(--ink);border-bottom-color:var(--ink);}
+  .kw-arrow{font-size:9px;opacity:.65;}
+  .three li>span:last-child{font-size:14.5px;color:var(--ink-2);line-height:1.82;}
+  .three b{color:var(--ink);font-weight:700;}
+  .but{display:block;margin-top:9px;padding:9px 13px;font-size:13px;color:#3F4E63;
+    background:linear-gradient(180deg,#F6F9FC 0%, var(--slate-soft) 100%);
+    border-left:2.5px solid var(--slate);border-radius:0 10px 10px 0;}
+  .but em{font-style:normal;font-weight:700;color:var(--slate);margin-right:4px;}
+
+  .strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:24px;
+    background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--sh-1);}
+  .cell{background:linear-gradient(180deg,#FFFFFF 0%,#FCFDFE 100%);padding:13px 14px;}
+  .cell .nm{font-size:10.5px;color:var(--ink-3);font-weight:700;}
+  .cell .vl{font-size:20px;font-weight:800;margin-top:3px;letter-spacing:-.03em;}
+  .cell .ch{font-size:11.5px;font-weight:700;margin-top:2px;color:var(--ink-2);}
+  .cell .ch.up{color:var(--up);} .cell .ch.down{color:var(--down);}
+  .cell .ctx{font-size:10.5px;color:var(--ink-3);margin-top:3px;line-height:1.5;}
+  @media(max-width:640px){.strip{grid-template-columns:repeat(2,1fr);}}
+
+  .divider{display:flex;align-items:center;gap:14px;margin:38px 4px 4px;}
+  .divider span{font-size:10.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--ink-3);white-space:nowrap;}
+  .divider::before,.divider::after{content:"";height:1px;flex:1;
+    background:linear-gradient(90deg,transparent,var(--line),transparent);}
+
+  section{background:linear-gradient(180deg,var(--surface) 0%, var(--surface-2) 100%);
+    border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh-2);
+    padding:24px 26px 22px;margin-top:16px;}
+  .sec-head{display:flex;align-items:center;gap:11px;margin-bottom:17px;padding-bottom:13px;
+    border-bottom:1px solid var(--line);flex-wrap:wrap;}
+  .tick{width:9px;height:9px;border-radius:3px;flex:none;
+    background:linear-gradient(140deg,var(--brand),var(--brand-2));
+    box-shadow:0 0 0 3.5px rgba(61,90,254,.11);}
+  .cat{font-family:ui-monospace,Menlo,monospace;font-size:10px;font-weight:700;letter-spacing:.15em;
+    text-transform:uppercase;color:var(--brand);background:var(--brand-soft);padding:3px 9px;border-radius:6px;}
+  .sec-title{font-size:17.5px;font-weight:800;letter-spacing:-.018em;}
+  .sec-title .sub{font-size:12.5px;font-weight:600;color:var(--ink-3);letter-spacing:0;}
+
+  h4{font-size:15.5px;font-weight:700;margin:16px 0 7px;letter-spacing:-.012em;}
+  h4:first-child{margin-top:0;}
+  p{font-size:14px;color:var(--ink-2);margin-bottom:9px;}
+  strong{color:var(--ink);font-weight:700;}
+  .item{margin-top:16px;padding-top:15px;border-top:1px solid var(--line-2);}
+  .item:first-of-type{margin-top:0;padding-top:0;border-top:none;}
+
+  .why{background:linear-gradient(180deg,#FFFCF6 0%, var(--amber-soft) 100%);
+    border:1px solid rgba(232,145,45,.2);border-left:3px solid var(--amber);
+    border-radius:0 12px 12px 0;padding:14px 16px;margin:14px 0;box-shadow:var(--sh-1);}
+  .why h5{font-size:10.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#B0700F;margin-bottom:7px;}
+  .why p{font-size:13.5px;color:#5A4523;}
+  .counter{background:linear-gradient(180deg,#F8FAFD 0%, var(--slate-soft) 100%);
+    border:1px solid rgba(82,100,128,.16);border-left:3px solid var(--slate);
+    border-radius:0 12px 12px 0;padding:14px 16px;margin:14px 0;box-shadow:var(--sh-1);}
+  .counter h5{font-size:10.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--slate);margin-bottom:7px;}
+  .counter p{font-size:13.5px;color:#3F4E63;}
+  .note{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin:13px 0;}
+  .note h5{font-size:10.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3);margin-bottom:6px;}
+  .note p{font-size:13px;}
+
+  .sp{display:flex;gap:13px;align-items:baseline;padding:9px 0;border-top:1px solid var(--line-2);}
+  .sp:first-of-type{border-top:none;}
+  .sp .dt{flex:none;width:78px;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;font-weight:700;color:var(--ink-3);}
+  .sp .ev{font-size:13.5px;color:var(--ink-2);}
+  .sp .ev b{color:var(--ink);}
+
+  .srcline{font-size:11.5px;color:var(--ink-3);margin-top:13px;padding-top:11px;
+    border-top:1px solid var(--line-2);line-height:1.75;overflow-wrap:anywhere;}
+  .src{color:var(--slate);text-decoration:none;border-bottom:1px solid var(--line);}
+  .src:hover{color:var(--brand);border-bottom-color:var(--brand);}
+
+  .foot{margin-top:32px;padding:22px 24px;border-radius:var(--r);
+    background:linear-gradient(180deg,var(--surface),var(--surface-2));
+    border:1px solid var(--line);box-shadow:var(--sh-1);}
+
+  .askai{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:16px;}
+  .askai-title{font-size:15px;font-weight:800;color:var(--ink);text-align:center;}
+  .askai-desc{font-size:12.5px;color:var(--ink-2);text-align:center;margin-top:4px;}
+  .askai-policy{font-size:11.5px;color:var(--ink-3);line-height:1.7;background:var(--surface);
+    border:1px solid var(--line);border-radius:10px;padding:10px 13px;margin:13px 0;}
+  .askai-box{display:flex;gap:10px;align-items:flex-start;margin-top:12px;}
+  .askai-q{flex:1;resize:vertical;min-height:52px;font-family:inherit;font-size:12.5px;color:var(--ink-2);
+    line-height:1.6;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;}
+  .askai-copy{flex:none;align-self:stretch;border:1px solid var(--brand);background:var(--brand-soft);
+    color:var(--brand);font-family:inherit;font-size:12.5px;font-weight:700;border-radius:10px;
+    padding:8px 14px;cursor:pointer;transition:all .14s;white-space:nowrap;}
+  .askai-copy:hover{background:var(--brand);color:#fff;}
+  .askai-copy.is-copied{background:#0E9F6E;border-color:#0E9F6E;color:#fff;}
+  .askai-links{display:flex;gap:10px;margin-top:12px;}
+  .askai-link{flex:1;text-align:center;text-decoration:none;font-size:12.5px;font-weight:700;
+    color:var(--ink-2);background:var(--surface);border:1px solid var(--line);border-radius:10px;
+    padding:9px 10px;transition:all .14s;}
+  .askai-link:hover{border-color:var(--brand);color:var(--brand);box-shadow:var(--sh-1);}
+
+  .quake{border-color:rgba(224,36,36,.2);background:linear-gradient(180deg,var(--surface),#FFFBFB);}
+  .quake .sec-head{border-bottom-color:rgba(224,36,36,.2);}
+  .quake .cat{color:var(--down);background:#FFF1F1;}
+  .quake .tick{background:linear-gradient(140deg,var(--down),#F26D6D);box-shadow:0 0 0 3.5px rgba(224,36,36,.11);}
+
+  .toc{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:16px;}
+  .toc-title{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px;}
+  .toc-list{list-style:none;display:flex;flex-wrap:wrap;gap:7px;}
+  .toc a{display:inline-block;text-decoration:none;font-size:12px;font-weight:700;color:var(--slate);
+    background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 12px;transition:all .13s;}
+  .toc a:hover{border-color:var(--brand);color:var(--brand);}
+
+  .labs{display:flex;flex-wrap:wrap;gap:5px;margin:2px 0 9px;}
+  .lab{display:inline-flex;align-items:center;font-size:10px;font-weight:800;letter-spacing:.03em;
+    border-radius:6px;padding:2px 8px;white-space:nowrap;}
+  .lab-top{color:#B0700F;background:#FFF5E8;border:1px solid rgba(232,145,45,.32);}
+  .lab-imp{color:var(--brand);background:var(--brand-soft);border:1px solid rgba(61,90,254,.22);}
+  .lab-fact{color:#3F4E63;background:#F1F5FA;border:1px solid rgba(82,100,128,.18);}
+  .lab-view{color:var(--brand);background:var(--brand-soft);border:1px solid rgba(61,90,254,.2);}
+  .lab-thin{color:#8794A3;background:#F4F6F9;border:1px dashed var(--line);}
+
+  .backtop{text-align:right;margin-top:14px;}
+  .backtop a{font-size:11.5px;color:var(--ink-3);text-decoration:none;border-bottom:1px dotted var(--line);}
+
+  /* 今日のコラム（D104 から・文字中心の欄。題名はクロちゃんの原文） */
+  .colbox{margin-top:16px;padding:18px 20px 16px;border-radius:16px;border:1px solid #E7DCC9;
+    background:linear-gradient(180deg,#FFFDF8 0%,#FBF6EC 100%);box-shadow:var(--sh-1);}
+  .colbox-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px;}
+  .colbox-h b{font-size:16.5px;font-weight:800;color:#5A3E12;letter-spacing:-.01em;}
+  .colbox-h span{font-size:11.5px;color:#8A6A3A;font-weight:700;}
+  .colbox ul{list-style:none;}
+  .colbox li{border-top:1px solid #EFE4D1;}
+  .colbox li:first-child{border-top:none;}
+  .colbox a.col-l{display:flex;gap:12px;align-items:baseline;padding:11px 4px;text-decoration:none;min-height:44px;}
+  .colbox .col-t{flex:none;font-family:ui-monospace,Menlo,monospace;font-size:12px;font-weight:800;color:#A0732E;width:3.6em;}
+  .colbox .col-n{font-size:14.5px;font-weight:700;color:#2E2414;line-height:1.6;}
+  .colbox .col-d{display:block;font-size:12.5px;font-weight:500;color:#6E5A3C;margin-top:2px;}
+  .colbox a.col-l:hover .col-n{color:var(--brand);}
+  .colbox .col-top{margin-top:8px;font-size:12.5px;}
+  .colbox .col-top a{color:#8A5A0F;font-weight:800;text-decoration:none;border-bottom:1px solid #E7DCC9;}
+
+  @media(max-width:560px){
+    .askai-box{flex-direction:column;}
+    .askai-links{flex-direction:column;}
+    .mast{padding:24px 20px 22px;border-radius:18px;}
+    h1.hello{font-size:25px;}
+    section{padding:20px 18px 18px;}
+    .three li{flex-direction:column;gap:5px;}
+    .kw{width:auto;}
+    .colbox{padding:16px 15px 14px;}
+  }
+  .three li>span.kw{font-size:14.5px;color:var(--ink-2);line-height:1.82;
+    letter-spacing:normal;text-transform:none;font-family:inherit;}
+  /* 相場監視ダッシュボードへの導線（r2 から・brief_build が毎号差し込む） */
+  a.dash{display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px;margin-top:16px;padding:13px 18px;min-height:48px;
+    position:relative;z-index:1;text-decoration:none;color:#fff;border-radius:12px;
+    background:linear-gradient(135deg,var(--brand) 0%,#2E46E0 100%);box-shadow:var(--sh-2);}
+  a.dash .dash-l{font-size:15px;font-weight:800;letter-spacing:-.005em;line-height:1.5;}
+  a.dash .dash-s{font-size:12.5px;font-weight:600;color:#fff;line-height:1.5;}
+  a.dash .dash-a{margin-left:auto;font-size:16px;font-weight:800;line-height:1;}
+  a.dash:hover{filter:brightness(1.07);}
+  a.dash:focus-visible{outline:3px solid var(--amber);outline-offset:2px;}
+  @media(max-width:560px){a.dash{padding:12px 15px;} a.dash .dash-s{order:3;flex-basis:100%;}}
+</style>
+</head><body>
+<div class="wrap" id="top">
+
+  <header class="mast">
+    <div class="topline">
+      <span class="brandtag"><i></i>AI総合研究機構 · Daily Brief</span>
+      <span class="date">2026年12月8日（火）</span>
+    </div>
+    <h1 class="hello">おはようございます。西日本では今日8日も、土砂災害や浸水、河川の増水に注意・警戒してください（気象庁）。米国株は7日、エヌビディアとテスラが売られて下がりました（CNBC）。FRB の金融政策の会合は今日から2日間で、市場では利上げがほぼ確実とみられています（CNBC）。</h1>
+    <p class="sub-hello">本レポートは、AI総合研究機構の朝の一日レポートです。火曜の今朝は、<strong>西日本の大雨への注意・警戒</strong>、<strong>米国株の下落と23時間取引の初日</strong>、<strong>ホルムズ海峡の緊張と原油</strong>、<strong>FOMC を前にした利上げの見方</strong>、<strong>テスラとスペースX の統合協議の打ち切り</strong>、<strong>エヌビディアをめぐる議会の追及</strong>、<strong>韓国の電池大手の工場を止めたサイバー攻撃</strong>、<strong>国会の会期末と消費税の法案</strong>をお伝えします。値の基準日は市場ごとに違います。<strong>株価の最新は日本・米国とも7日（月）の終値</strong>です。<strong>為替は欧州中央銀行の7日の参照レート</strong>から計算しました。<strong>国債の金利の公的な値は、日本国債が4日（金）分、米国債が3日（木）分まで</strong>しか、今朝の時点で掲載されていません。原油の値は7日のアジアの取引時間中の値です。本号は「一次情報」「報道」、「事実」と「見方」と「独自の分析」を分けて書きます。なお、本紙の調査・執筆には、アンソロピックの AI が関わっています。</p>
+    <a class="dash" href="https://mirai-manabu.com/group1.html" target="_blank" rel="noopener"><span class="dash-l">相場監視ダッシュボードを開く</span><span class="dash-s">市場の最新の動きを確認できます</span><span class="dash-a" aria-hidden="true">↗</span></a>
+<ul class="three">
+      <li><span class="kw"><a class="kw-link" href="#sec-disaster">天気 <span class="kw-arrow">↓</span></a></span><span>
+        <b>西日本では8日、土砂災害、低い土地の浸水、河川の増水に注意・警戒</b>（気象庁）。<b>鹿児島県（奄美地方を除く）は8日夜遅くにかけて土砂災害などに十分注意</b>。伊豆諸島に竜巻注意情報（5時26分）。北海道の胆振地方に大雪の注意報。
+        <span class="but"><em>一次情報</em> 今朝6時12分までの発表の一覧で確かめた範囲です。</span>
+      </span></li>
+      <li><span class="kw"><a class="kw-link" href="#sec-market">市場 <span class="kw-arrow">↓</span></a></span><span>
+        <b>米国株は7日に下落</b>。S&amp;P500 は1.02%安の7,222.54、ナスダック総合は1.49%安（CNBC）。<b>日経平均は0.54%安の59,623.36</b>（CNBC）。米国株の23時間取引は初日を終えました。
+        <span class="but"><em>報道</em> 株価は日米とも7日（月）の終値です。</span>
+      </span></li>
+      <li><span class="kw"><a class="kw-link" href="#sec-mtrig">市場は、なぜ動いたのか <span class="kw-arrow">↓</span></a></span><span>
+        <b>売りの中心は個別の材料でした</b>。テスラは統合協議の打ち切りで10.37%安、エヌビディアは四半期報告の遅れと議会の追及が続きます（CNBC）。<b>FOMC の利上げは市場がほぼ織り込み</b>、焦点は来年の回数です。
+        <span class="but"><em>市場急変・トリガー分析</em> 原因は候補として書き、断定しません。</span>
+      </span></li>
+      <li><span class="kw"><a class="kw-link" href="#sec-ai">AI・半導体・自動車 <span class="kw-arrow">↓</span></a></span><span>
+        <b>テスラとスペースX が統合の協議を打ち切り</b>。評価額で合意できず（CNBC・NHK）。<b>バンス副大統領は、議会に輸出規制の強化を促しました</b>（CNBC）。政府の有識者会議は AI 法の改正で事業者に安全確保の措置の義務化を提言（NHK）。
+        <span class="but"><em>報道</em> 協議の打ち切りは両社の届け出によります。</span>
+      </span></li>
+      <li><span class="kw"><a class="kw-link" href="#sec-world">世界 <span class="kw-arrow">↓</span></a></span><span>
+        <b>ホルムズ海峡の東部でタンカー5隻が爆発の後に火災</b>と、イランの革命防衛隊の海軍が述べたと伝えられています（CNBC）。<b>イスラエルの議会は、新政権の信任投票に向けた7日間の手続きに入りました</b>（ガーディアン）。
+        <span class="but"><em>報道</em> タンカーの件はイランの準公式メディアの報道の引用です。</span>
+      </span></li>
+      <li><span class="kw"><a class="kw-link" href="#sec-security">サイバー・通信 <span class="kw-arrow">↓</span></a></span><span>
+        <b>韓国の電池大手 LG エナジーソリューションが、サイバー攻撃で世界のすべての工場の生産を止めました</b>（CNBC）。<b>西武ホールディングスは約286万人分の個人情報が漏えい</b>と発表（NHK）。
+        <span class="but"><em>報道</em> 再開の時期は会社が示していません。</span>
+      </span></li>
+      <li><span class="kw"><a class="kw-link" href="#sec-quake">地震 <span class="kw-arrow">↓</span></a></span><span>
+        前号の集計の後、震度1以上は3回。<b>3回とも最大震度2</b>（北海道の根室地方中部、福島県沖、熊本県天草・芦北地方）。3回とも津波の心配はありません（気象庁）。
+        <span class="but"><em>一次情報</em> 回数は気象庁の一覧から本紙が数えた値です。</span>
+      </span></li>
+      <li><span class="kw"><a class="kw-link" href="#sec-column">今日のコラム <span class="kw-arrow">↓</span></a></span><span>
+        クロちゃんの3本：スウェーデンの右側通行への「席替え」の学級通信、ハワイアンピザの旅券の申請書、パリの十進法の時計店の閉店売りつくし。
+        <span class="but"><em>読み物</em> コラムは新聞の本文とは別の読み物です。</span>
+      </span></li>
+      <li><span class="kw"><a class="kw-link" href="#sec-japan">国内・地域 <span class="kw-arrow">↓</span></a></span><span>
+        <b>消費税の減税の法案は、9日に参議院の特別委員会で4時間の質疑</b>（NHK）。国民民主党と公明党の賛同のめどは立っていません。<b>出産の無償化は基本の単価55万円程度で調整</b>（NHK）。
+        <span class="but"><em>報道</em> 法案の行方は分かっていません。</span>
+      </span></li>
+      <li><span class="kw"><a class="kw-link" href="#sec-check">答え合わせ <span class="kw-arrow">↓</span></a></span><span>
+        前号D133は「週明けの日本の市場の半導体株」「23時間取引にどれだけ集まるか」「エヌビディアの四半期報告」を観測点にしました。<b>日本では半導体を中心に売られ、23時間取引は個人の売買が中心でした。四半期報告の提出の報道はまだありません</b>。
+        <span class="but"><em>比較</em> 前号以前の本文は変えていません。</span>
+      </span></li>
+      <li><span class="kw"><a class="kw-link" href="#sec-unknown">確認できなかったこと <span class="kw-arrow">↓</span></a></span><span>
+        米国債の4日・7日と日本国債の7日の公的な値、原油の米国の7日の終値、今朝のビットコインの値、エヌビディアの四半期報告の提出、イスラエルの信任投票の日付、南海トラフ地震関連解説情報（7日17時）の内容は確かめていません。
+        <span class="but"><em>未確認</em> 「見つからない」と「取得できない」を分けます。</span>
+      </span></li>
+      <li><span class="kw"><a class="kw-link" href="#sec-watch">予定 <span class="kw-arrow">↓</span></a></span><span>
+        8〜9日 FOMC（決定は米国時間9日）、8日 豪州準備銀行の金融政策、9日 参院の特別委員会で消費税の法案の質疑、10日 フアン CEO が下院の情報委員会で非公開の聴取（前号まで）、11日 米国の政府の予算の期限、12日 国会の会期末。
+        <span class="but"><em>予定は予定</em> 日付は発表や報道によるもので、変わることがあります。</span>
+      </span></li>
+    </ul>
+
+    <div class="strip">
+      <div class="cell"><div class="nm">S&amp;P500（7日・月）</div><div class="vl mono">7,222.54</div><div class="ch down">-1.02%・ダウは-0.67%の50,420.61</div><div class="ctx">CNBC（報道）</div></div>
+      <div class="cell"><div class="nm">ナスダック総合（7日・月）</div><div class="vl mono">23,826.04</div><div class="ch down">-1.49%・エヌビディアとテスラが売られる</div><div class="ctx">CNBC（報道）</div></div>
+      <div class="cell"><div class="nm">日経平均（7日・月）</div><div class="vl mono">59,623.36</div><div class="ch down">-0.54%・TOPIX は-0.60%の3,892.88</div><div class="ctx">CNBC（報道）</div></div>
+      <div class="cell"><div class="nm">北海ブレント原油（7日・アジアの取引中）</div><div class="vl mono">93.03ドル</div><div class="ch up">+1.67%・WTI は+1.77%の84.37ドル・ホルムズ海峡の緊張</div><div class="ctx">CNBC（報道・取引中）</div></div>
+      <div class="cell"><div class="nm">ビットコイン（7日・アジアの取引時間）</div><div class="vl mono">4万6000ドル台</div><div class="ch up">5日（土）に一時約4万900ドルまで下落した後に反発</div><div class="ctx">CNBC（報道・取引中）</div></div>
+      <div class="cell"><div class="nm">ドル円（参照レート・7日）</div><div class="vl mono">約160.43円</div><div class="ch">基準日12月7日：1ユーロ＝1.0865ドル・174.31円（4日は約161.05円）</div><div class="ctx">欧州中央銀行の参照レートから本紙の計算（174.31÷1.0865）</div></div>
+      <div class="cell"><div class="nm">米国債10年（7日・取引中）</div><div class="vl mono">約5.02%</div><div class="ch">CNBC が伝えた取引中の値。米国財務省の公的な値は3日分（5.08%）まで掲載</div><div class="ctx">CNBC（報道・取引中）</div></div>
+      <div class="cell"><div class="nm">日本国債10年（4日・金）</div><div class="vl mono">2.783%</div><div class="ch down">3日は2.810%・7日分は今朝の時点で未掲載</div><div class="ctx">財務省</div></div>
+    </div>
+    <div class="mtrig-sum" style="margin:14px 0 4px;padding:10px 12px;border:1px solid #CBD5E1;border-left:4px solid #B45309;border-radius:8px;">
+      <p style="margin:0 0 4px;"><b>市場は、なぜ動いたのか（要約）</b>：7日の米国株は、S&amp;P500 が1.02%安、ナスダック総合が1.49%安でした（CNBC）。<b>(1) 個別の材料</b>：テスラはスペースX との統合協議の打ち切りで10.37%安、エヌビディアは四半期報告の遅れと議会の追及で売られました。<b>(2) FOMC</b>：0.25%の利上げの確率は96.3%と伝えられ（CNBC）、焦点は来年の利上げの回数に移っています。<b>(3) 中東</b>：ホルムズ海峡のタンカーの火災の報道で、原油はアジアの時間に上がりました。<b>(4) 新しい取引時間</b>：23時間取引の夜間の部では、半導体と AI の銘柄が売られ、サイバーの安全の銘柄が上がりました。</p>
+      <p style="margin:0;"><a href="#sec-mtrig">4つの材料と、仮説・反証の条件を読む ↓</a></p>
+    </div>
+  </header>
+
+  <nav class="toc">
+    <div class="toc-title">目次</div>
+    <ol class="toc-list">
+      <li><a href="#sec-disaster">天気：西日本の大雨への注意・警戒、北海道の雪</a></li>
+      <li><a href="#sec-market">市場：日米の株価の下落、23時間取引の初日</a></li>
+      <li><a href="#sec-mtrig">市場は、なぜ動いたのか：個別の材料・FOMC・中東・新しい取引時間</a></li>
+      <li><a href="#sec-ai">AI・半導体・自動車：テスラとスペースX、エヌビディアと輸出規制、AI 法</a></li>
+      <li><a href="#sec-world">世界：ホルムズ海峡のタンカー、イスラエルの信任投票、ウクライナと米国の予算</a></li>
+      <li><a href="#sec-security">サイバー・通信：電池の工場を止めた攻撃、相次ぐ情報の漏えい</a></li>
+      <li><a href="#sec-quake">地震：3回とも最大震度2</a></li>
+      <li><a href="#sec-column">今日のコラム：3つの視点</a></li>
+      <li><a href="#sec-japan">国内・地域：消費税の法案、支援金、出産の無償化、内水氾濫</a></li>
+      <li><a href="#sec-check">前号D133・週刊版W19・日曜特集S16の答え合わせ</a></li>
+      <li><a href="#sec-unknown">確認できなかったこと</a></li>
+      <li><a href="#sec-watch">今週のウォッチリスト</a></li>
+    </ol>
+  </nav>
+
+  <div class="divider" id="deep"><span>In Depth</span></div>
+
+<section id="sec-disaster">
+<div class="sec-head"><span class="tick"></span><span class="cat">Weather</span><span class="sec-title">天気　<span class="sub">西日本の大雨への注意・警戒、北海道の雪</span></span></div>
+<div class="labs"><span class="lab lab-top">最重要</span><span class="lab lab-fact">一次情報（気象庁）</span></div>
+<p><strong>西日本の全体（一次情報：気象庁）</strong>：気象庁の全般気象解説情報（8日4時46分の発表）は、<strong>西日本では8日は、土砂災害、低い土地の浸水、河川の増水に注意・警戒</strong>し、落雷や竜巻などの激しい突風に注意するよう呼びかけています。</p>
+<ul>
+<li><strong>鹿児島県（奄美地方を除く）</strong>：<strong>8日夜遅くにかけて土砂災害、低い土地の浸水、河川の増水に十分注意</strong>。8日夕方にかけて落雷や竜巻などの激しい突風に注意（鹿児島地方気象台・8日4時55分）。</li>
+<li><strong>中国地方</strong>：警報級の大雨となる可能性は低くなりました。山陰では8日昼前まで土砂災害に注意（広島地方気象台）。島根県は8日朝まで土砂災害に注意（松江地方気象台）。</li>
+<li><strong>近畿</strong>：8日朝にかけて落雷や竜巻などの激しい突風に注意（大阪管区気象台など）。</li>
+<li><strong>伊豆諸島</strong>：8日5時26分に竜巻注意情報。伊豆諸島南部では土砂災害にも注意（気象庁）。</li>
+<li><strong>北陸</strong>：富山県で土砂災害、福井県で高波に注意（富山・福井地方気象台・8日6時ごろ）。</li>
+<li><strong>北海道</strong>：胆振地方で大雪、根室地方と宗谷地方で風雪、各地で電線などへの着雪に注意（室蘭・釧路・稚内地方気象台・8日5時ごろ）。</li>
+</ul>
+<p><strong>内水氾濫と避難（報道：NHK）</strong>：ことしの千葉豪雨などで相次いだ、雨水が排水しきれずにあふれる「内水氾濫」について、<strong>防災庁は、移動がかえって危険な場合もあるとして、「安全な場所にとどまる」ことも避難の行動の一つ</strong>として呼びかける方針を決めました。富山県氷見市では、8月の記録的な大雨の後、避難所に避難していて亡くなった50代の女性が災害関連死と認められました。</p>
+<p><strong>火山（一次情報：気象庁）</strong>：桜島は噴火警戒レベル3（入山規制）、阿蘇山・霧島山（新燃岳）・諏訪之瀬島・薩摩硫黄島はレベル2（火口周辺規制）が続いています。</p>
+<p><strong>独自の分析</strong>：雨のピークは西日本では過ぎつつありますが、鹿児島県では今夜遅くまで土砂災害への注意が続きます。6日から雨が続いた地域では、雨が弱まった後も斜面が崩れることがあります。防災庁の新しい呼びかけのとおり、夜間や道路が冠水しているときは、外へ出るより建物の上の階にとどまる方が安全な場合があります。自治体の避難の情報と気象庁の「キキクル」（危険度分布）を確かめてください。</p>
+<div class="srcline">出典：<a class="src" href="https://www.data.jma.go.jp/developer/xml/feed/extra.xml">気象庁 防災情報 XML（随時の発表の一覧）</a>／<a class="src" href="https://www.jma.go.jp/bosai/warning/data/warning/map.json">気象庁 警報・注意報の一覧</a>／<a class="src" href="https://www.data.jma.go.jp/developer/xml/feed/eqvol.xml">気象庁 防災情報 XML（地震・火山）</a>／<a class="src" href="https://www.fdma.go.jp/disaster/info/">消防庁 災害情報</a>／<a class="src" href="https://news.web.nhk/newsweb/na/nd-20261207de87986">NHK（防災庁と内水氾濫）</a>／<a class="src" href="https://news.web.nhk/newsweb/na/nd-20261207de87934">NHK（氷見市の災害関連死）</a></div>
+</section>
+<section id="sec-market">
+<div class="sec-head"><span class="tick"></span><span class="cat">Markets</span><span class="sec-title">市場　<span class="sub">日米の株価の下落、23時間取引の初日</span></span></div>
+<div class="labs"><span class="lab lab-fact">報道（CNBC・NHK）</span><span class="lab lab-fact">一次情報（欧州中央銀行・財務省・米国財務省）</span></div>
+<p><strong>基準日（市場ごとに分けます）</strong>：<strong>株価</strong>は日本・米国とも7日（月）の終値です。<strong>為替</strong>は欧州中央銀行の7日の参照レートです。<strong>国債の金利の公的な値</strong>は、日本国債が4日（金）分、米国債が3日（木）分までしか、今朝の時点で掲載されていません。米国債の7日の値は、CNBC が伝えた取引中の値です。<strong>原油</strong>は7日のアジアの取引時間中の値です。</p>
+<p><strong>米国株（報道：CNBC）</strong>：7日は、<strong>S&amp;P500 が1.02%安の7,222.54、ナスダック総合が1.49%安の23,826.04、ダウ工業株30種平均が340.18ドル（0.67%）安の50,420.61</strong>で終わりました。エヌビディアとテスラが売られました。</p>
+<p><strong>日本とアジア（報道：CNBC・NHK）</strong>：<strong>日経平均は0.54%安の59,623.36、TOPIX は0.60%安の3,892.88</strong>でした。取引の始めは1%を超えて上がりましたが、<strong>半導体の関連の銘柄を中心に売られました</strong>（NHK）。一方、半導体メモリーのキオクシアは、米国での上場の準備の届け出を受けて、取引の早い時間に10.59%上がりました。韓国の KOSPI は0.34%安の5,223.94です（CNBC）。円相場は、政府・日銀の介入への警戒もあり、ドルに対して小幅の動きでした（NHK）。</p>
+<p><strong>23時間取引の初日（報道：CNBC）</strong>：ナスダックなどの23時間取引は、日本時間の7日11時に始まりました。CNBC は、<strong>最初の夜間の部で最も売買の多かった銘柄の顔ぶれから、個人の投資家の売買が中心だった</strong>と伝えています。最も売買が多かったのはエヌビディアで2200万株超、次いでスペースX が1100万株超、サンディスクが800万株超でした。夜間の部では、ナスダック100の半導体と AI の基盤の銘柄が下がり、サイバーの安全の銘柄が上がりました。機関投資家の取引がどこまで増えるかは「まだ分からない」との見方も伝えています。</p>
+<p><strong>金利と為替（一次情報・報道）</strong>：財務省の日本国債の金利は<strong>4日（金）の10年が2.783%</strong>で、3日の2.810%から下がりました。米国財務省の利回りの一覧は今朝も3日分（10年5.08%）までです。CNBC は7日の取引中に、<strong>米国債10年の利回りが5.0238%でほぼ横ばい</strong>と伝えました。欧州中央銀行の参照レートは<strong>基準日12月7日の値が1ユーロ＝1.0865ドル、1ユーロ＝174.31円</strong>で、ここから計算したドル円は<strong>約160.43円</strong>（174.31÷1.0865・本紙の計算）です。4日の約161.05円（173.95÷1.0801）から円高・ドル安の方向です。</p>
+<p><strong>原油（報道：CNBC）</strong>：7日のアジアの取引時間中に、<strong>北海ブレントの先物は1.67%高の1バレル93.03ドル、WTI の先物は1.77%高の84.37ドル</strong>でした。中東の緊張の高まりが理由とされています（「世界」の節）。米国の7日の終値は確かめていません。</p>
+<p><strong>ビットコイン（報道：CNBC）</strong>：<strong>7日のアジアの取引時間に4万6000ドル台</strong>で取引されました。5日（土）には一時約4万900ドルまで下がり、ほぼ3年ぶりの安さでした。バイナンスの共同 CEO は「底か、底に近い」との個人の見方を示しました。調査会社のウルフ・リサーチは、週末の安値を割れば次の支えは3万〜3万2000ドルとみています。</p>
+<div class="srcline">出典：<a class="src" href="https://www.cnbc.com/2026/12/06/stock-market-today-live-updates.html">CNBC（7日の米国株・アジア・原油・ビットコイン・23時間取引）</a>／<a class="src" href="https://news.web.nhk/newsweb/na/nd-20261207de87632">NHK（東京株式市場）</a>／<a class="src" href="https://news.web.nhk/newsweb/na/nd-20261207de87915">NHK（円相場）</a>／<a class="src" href="https://www.cnbc.com/2026/12/07/binance-ceo-richard-teng-bitcoin-quantum.html">CNBC（バイナンスの共同 CEO）</a>／<a class="src" href="https://www.cnbc.com/2026/12/07/23-5-stock-trading-risks-retail-investors.html">CNBC（23時間取引と個人の投資家）</a>／<a class="src" href="https://www.mof.go.jp/jgbs/reference/interest_rate/jgbcm.csv">財務省（国債金利）</a>／<a class="src" href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&amp;field_tdr_date_value_month=202612">米国財務省（国債の利回り）</a>／<a class="src" href="https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml">欧州中央銀行</a>／<a class="src" href="daily-2026-12-07.html#sec-market">前号D133「市場」</a></div>
+</section>
+<section id="sec-mtrig">
+<div class="sec-head"><span class="tick"></span><span class="cat">Why</span><span class="sec-title">市場は、なぜ動いたのか　<span class="sub">個別の材料・FOMC・中東・新しい取引時間</span></span></div>
+<p><strong>確認の範囲</strong>：7日の米国株の下落の原因を<strong>候補</strong>として書き、断定しません。値は CNBC の報道によります。</p>
+<p><strong>利益相反の注記</strong>：本紙の調査・執筆には、アンソロピックの AI が関わっています。この節で扱う AI の企業の動きは、報道の内容をそのまま伝え、本紙の評価は加えていません。</p>
+<p><strong>候補1：個別の材料（報道：CNBC）</strong>：<strong>テスラは、スペースX との統合の協議の打ち切りを受けて10.37%下がりました</strong>。エヌビディアは、前の週の四半期報告の提出の遅れに加え、議会の追及が続いています（「AI」の節）。ナスダック総合の下げ幅（1.49%）が S&amp;P500（1.02%）より大きかったのは、こうした大型の技術株の下げが大きかったためとみられます。</p>
+<p><strong>候補2：FOMC（報道：CNBC・NHK）</strong>：<strong>FRB は8〜9日に金融政策を決める会合を開きます</strong>。CNBC は、9日（水）の会合の終わりに0.25%の利上げで政策金利の誘導の範囲が4.00〜4.25%になることを市場が<strong>完全に織り込んでいる</strong>と伝え、別の記事では CME グループの FedWatch で利上げの確率を96.3%と伝えました。先物の値は、1月にもう一度の利上げと、2027年末までにさらに1回の利上げ（確率70%超）を見込んでいます。一方、11月の雇用者数は前の月から6,000人減り（予想は8万6,000人増）、失業率は4.0%でした。アポロのチーフエコノミストは「利上げは誤り」と述べ、バンク・オブ・アメリカは来年までに3回の利上げを予想しています。トランプ大統領は「大幅な」利下げを求めました。</p>
+<p><strong>候補3：中東（報道：CNBC）</strong>：イランの準公式メディアによると、革命防衛隊の海軍は5日（土）、<strong>ホルムズ海峡の東部で爆発の後にタンカー5隻が火災</strong>になったと述べました。米軍は、和平の協議が止まる中、オマーン湾で商業タンカーを航行不能にしたとされています。原油は7日のアジアの時間に上がりました。</p>
+<p><strong>候補4：新しい取引時間（報道：CNBC）</strong>：23時間取引の最初の夜間の部では、半導体と AI の銘柄が下がり、サイバーの安全の銘柄が上がりました。<strong>アジアの時間に出た材料に、米国株がその場で反応する</strong>最初の日になりました。</p>
+<p><strong>仮説（本紙）</strong>：今週の株価は、<strong>(a)</strong> FOMC の利上げは織り込み済みで、動くのは「来年の利上げの回数」の見通しが出たとき、<strong>(b)</strong> AI の大型株は、金利よりも、統治と規制（エヌビディアの調査・輸出規制）の材料で動く、の2つが考えられます。</p>
+<p><strong>反証の条件</strong>：(a) は、FOMC の参加者の来年の見通しが市場の予想（1月にもう1回など）と同じなら、決定の後に大きく動かないはずです。大きく動けば、織り込みが不十分だったことになります。(b) は、エヌビディアの四半期報告が出て内容に問題がなく、それでも株価が戻らなければ弱まります。</p>
+<p><strong>今日の観測点</strong>：<strong>(1)</strong> 今朝9時からの日本の市場で、テスラとエヌビディアの下げが半導体・電気自動車の関連株に広がるか。<strong>(2)</strong> FOMC の初日（8日）。<strong>(3)</strong> エヌビディアの四半期報告の提出と、10日に予定されているフアン CEO の下院の情報委員会での非公開の聴取（前号まで）。<strong>(4)</strong> ホルムズ海峡と原油。<strong>(5)</strong> LG エナジーソリューションの生産の再開の時期。</p>
+<p><strong>前号D133・週刊版W19 との関係</strong>：前号の仮説 (b)「エヌビディアは『違反の証拠なし』で売りが一服する」は、7日の値動きでは<strong>支持されませんでした</strong>。W19 が挙げた「海の航路」の前提は、タンカーの火災の報道で再び試されています。</p>
+<div class="counter"><h5>反対の材料</h5><p>テスラの下げは統合協議の打ち切りという1社の材料で、市場全体の売りの理由とは限りません。利上げの確率は先物の値から計算されたもので、決定そのものではありません。タンカーの火災はイランの準公式メディアの報道の引用で、本紙は独自に確かめていません。23時間取引は初日で、取引の量の評価はまだできません。</p></div>
+<div class="srcline">出典：<a class="src" href="https://www.cnbc.com/2026/12/06/stock-market-today-live-updates.html">CNBC（7日の市場）</a>／<a class="src" href="https://www.cnbc.com/2026/12/07/spacex-and-tesla-terminate-merger-talks.html">CNBC（テスラとスペースX）</a>／<a class="src" href="https://www.cnbc.com/2026/12/07/fed-rate-hike-december-2026-outlook.html">CNBC（FOMC の見通し）</a>／<a class="src" href="https://www.cnbc.com/2026/12/07/dollar-rally-fed-jobs-report.html">CNBC（ドルと雇用統計）</a>／<a class="src" href="https://news.web.nhk/newsweb/na/nd-20261206de87168">NHK（FRB の会合）</a>／<a class="src" href="daily-2026-12-07.html#sec-mtrig">前号D133「市場は、なぜ動いたのか」</a>／<a class="src" href="weekly-2026-12-05.html#sec-trigger">週刊版W19「トリガー探索」</a></div>
+</section>
+<section id="sec-ai">
+<div class="sec-head"><span class="tick"></span><span class="cat">AI &amp; Chips</span><span class="sec-title">AI・半導体・自動車　<span class="sub">テスラとスペースX、エヌビディアと輸出規制、AI 法</span></span></div>
+<div class="labs"><span class="lab lab-fact">報道（CNBC・NHK・ガーディアン）</span><span class="lab lab-view">見方を含む</span></div>
+<p><strong>利益相反の注記</strong>：本紙の調査・執筆には、アンソロピックの AI が関わっています。この節で扱う AI の企業や規制の動きは報道の内容をそのまま伝え、本紙の評価は加えていません。</p>
+<p><strong>テスラとスペースX（報道：CNBC・NHK）</strong>：<strong>イーロン・マスク氏が CEO を務めるテスラとスペースX は7日、統合の協議を打ち切ったと発表しました</strong>。テスラは届け出で、両社の特別委員会が「評価額などの条件で合意できなかった」としています。テスラの株価は10.37%下がりました（CNBC）。</p>
+<p><strong>エヌビディアと輸出規制（報道：CNBC）</strong>：<strong>バンス副大統領は7日、フアン CEO の議会での説明は、議会が輸出規制を強めるべきことを示した</strong>と述べました。同氏は、フアン氏には「司法省の捜査の対象ではない」と伝えただけだとしています。バンス氏は、先週の議会での説明（下院の委員会の幹部への非公開の説明と、上院の銀行委員会の公開の公聴会）で、最先端の技術が「悪い手に渡らない」ようにすることへの関心が高まったとしています。エヌビディアの法務の責任者は2日の非公開の証言で「ジェンスンが何を考えていたのか分からない」と述べ、下院の委員長らは「さらなる調査と輸出規制の強化が必要」との声明を出しました。AMD にも中国をめぐる目が向いていますが、アナリストは「第2のエヌビディアではない」とみています。</p>
+<p><strong>AI 法の改正（報道：NHK）</strong>：<strong>政府の有識者会議は、AI 法の改正に向けて、AI を提供する事業者に安全を確保する措置を義務づけることなどを提言</strong>しました。政府は AI の活用の行動計画もまとめ、医療・介護・建設などに重点的に導入するとしています。</p>
+<p><strong>AI の楽曲（報道：ガーディアン）</strong>：大手のレコード会社の内部の報告として、<strong>Spotify・YouTube・Apple Music などで、完全に AI で作られた「アーティスト」の楽曲が、そうと示されずに配信されている</strong>と伝えました。前号では、YouTube が AI だけで作った楽曲を収益の分配の対象から外すと伝えました。</p>
+<p><strong>欧州の自動車（報道：ガーディアン・CNBC）</strong>：<strong>ドイツの自動車産業の受注は10月に前の月より7.9%減りました</strong>（公式の統計）。メルセデスの従業員は、国内の工場を維持するため、追加の賃金なしで働く時間を増やすことに合意しました。</p>
+<p><strong>宇宙（報道：CNBC）</strong>：ベゾス氏のブルーオリジンは、初めての外部からの資金調達で、評価額が約1400億ドルになりました。</p>
+<p><strong>独自の分析</strong>：テスラとスペースX、エヌビディア、AI の楽曲は、いずれも「だれが、どの条件で責任を持つか」が値段や制度を決めています。統合の協議は評価額で、エヌビディアは統制で、AI の楽曲は表示で、それぞれ止まっています。日本の AI 法の改正の提言も、同じ問いへの制度の側の答えの一つです。</p>
+<div class="srcline">出典：<a class="src" href="https://www.cnbc.com/2026/12/07/spacex-and-tesla-terminate-merger-talks.html">CNBC（テスラとスペースX）</a>／<a class="src" href="https://news.web.nhk/newsweb/na/nd-20261208de88069">NHK（統合協議の打ち切り）</a>／<a class="src" href="https://www.cnbc.com/2026/12/07/vance-huang-nvidia-congress-export-controls.html">CNBC（バンス副大統領）</a>／<a class="src" href="https://www.cnbc.com/2026/12/07/nvidia-tim-teter-congress-jensen-huang.html">CNBC（エヌビディアの法務の責任者）</a>／<a class="src" href="https://www.cnbc.com/2026/12/07/amd-china-export-controls-nvidia.html">CNBC（AMD）</a>／<a class="src" href="https://news.web.nhk/newsweb/na/nd-20261207de87949">NHK（AI 法の改正の提言）</a>／<a class="src" href="https://news.web.nhk/newsweb/na/nd-20261207de87865">NHK（AI の行動計画）</a>／<a class="src" href="https://www.theguardian.com/business/2026/dec/07/ai-generated-music-left-unlabelled-major-streaming-platforms-industry-report">ガーディアン（AI の楽曲の表示）</a>／<a class="src" href="https://www.theguardian.com/business/2026/dec/07/german-car-industry-orders-slump-mercedes-35-hour-week">ガーディアン（ドイツの自動車の受注）</a>／<a class="src" href="https://www.cnbc.com/2026/12/07/mercedes-mbg-deal-autos-germany-volkswagen.html">CNBC（メルセデス）</a>／<a class="src" href="https://www.cnbc.com/2026/12/07/blue-origin-funding-round-valuation.html">CNBC（ブルーオリジン）</a></div>
+</section>
+<section id="sec-world">
+<div class="sec-head"><span class="tick"></span><span class="cat">World</span><span class="sec-title">世界　<span class="sub">ホルムズ海峡のタンカー、イスラエルの信任投票、ウクライナと米国の予算</span></span></div>
+<div class="labs"><span class="lab lab-fact">報道（CNBC・ガーディアン・NHK）</span></div>
+<p><strong>ホルムズ海峡（報道：CNBC・NHK）</strong>：</p>
+<ul>
+<li>イランの準公式メディアのタスニム通信によると、<strong>革命防衛隊の海軍は5日（土）、ホルムズ海峡の東部で爆発の後にタンカー5隻が火災になった</strong>と述べました（CNBC が引用）。</li>
+<li>米軍は、イランとの和平の協議が止まる中、<strong>オマーン湾で商業タンカーを航行不能にした</strong>とされています（CNBC）。</li>
+<li>米中央軍は、4日にホルムズ海峡の付近で F16 戦闘機が墜落した原因について、「別の米軍機が誤って攻撃の目標として捕捉したためとみられる」と公表しました（NHK）。</li>
+</ul>
+<p><strong>サウジアラビア（報道：ガーディアン）</strong>：<strong>イエメンのフーシ派は6日、首都リヤドの高層ビル「アル・ファイサリア・タワー」と、紅海のファラサン島の発電所を無人機で攻撃した</strong>と、当局者が明らかにしました。高層ビルへの攻撃はここ数日で2回目です。</p>
+<p><strong>イスラエル（報道：ガーディアン）</strong>：<strong>議会のカハナ議長は7日、アイゼンコット氏が政権を樹立する用意があると正式に議会に伝え、信任投票に向けた7日間の手続きが始まりました</strong>。ガーディアンは、信任投票は来週で、ぎりぎりの票数になる可能性があると伝えています。イラン外務省の報道官は「だれが指導者になっても関係ない」と述べました。</p>
+<p><strong>ガザ（報道：ガーディアン）</strong>：この冬で最も強い風雨で、<strong>避難している人のテント少なくとも10万3600張りが浸水するなどの被害</strong>を受け、地元の当局は1000か所を超える避難の場所を災害の地域としました。</p>
+<p><strong>ウクライナと米国の予算（報道：ガーディアン・NHK）</strong>：<strong>トランプ大統領は7日、議会が11日に切れる政府の予算を延長しなければ、ウクライナへの支援をやめ、NATO の国々から米軍を引き揚げる</strong>と警告しました（ガーディアン）。CIA の長官は、2027年の春以降、ロシアが外交の選択肢の検討を迫られるとの見通しを示しました。ウクライナ軍の総司令官は、夏以降は軍の人の損失が減り、ロシア軍の前進を止めているとしています（NHK）。</p>
+<p><strong>中国（報道：CNBC・NHK）</strong>：米インド太平洋軍のパパロ司令官は5日（土）、<strong>中国が軌道上の兵器で地上から撃ったミサイルを迎撃する試験を「初めて」行った</strong>と述べました（CNBC）。中国最大規模の航空ショーが広東省で始まり、最新のステルス戦闘機や軍用の無人機が披露されました（NHK）。</p>
+<p><strong>シリア（報道：NHK）</strong>：アサド政権の崩壊から8日で2年です。暫定政府は米国との関係を強めていますが、住宅の再建などの復興は道半ばです。</p>
+<p><strong>独自の分析</strong>：ホルムズ海峡では、タンカーの火災（イラン側の発表の報道）、米軍によるタンカーの航行不能、米軍機の誤った捕捉と、だれが何をしたかの情報が入り乱れています。原油の値段は、事実の確認より先に動きます。海上の保険や船の迂回の判断が、日本のエネルギーの値段に届くまでには時間差があります。</p>
+<div class="srcline">出典：<a class="src" href="https://www.cnbc.com/2026/12/06/stock-market-today-live-updates.html">CNBC（原油とホルムズ海峡）</a>／<a class="src" href="https://news.web.nhk/newsweb/na/nd-20261207de87496">NHK（F16 の墜落の原因）</a>／<a class="src" href="https://www.theguardian.com/world/2026/dec/07/houthis-drone-strike-al-faisaliah-tower-riyadh-farasan-island-power-plant-saudi-arabia">ガーディアン（フーシ派の攻撃）</a>／<a class="src" href="https://www.theguardian.com/world/2026/dec/07/eisenkot-bid-oust-netanyahu-historic-gamble-coalition-israel">ガーディアン（アイゼンコット氏の連立）</a>／<a class="src" href="https://www.theguardian.com/world/live/2026/dec/07/israel-government-reactions-eisenkot-netanyahu-confidence-vote-latest-news-updates">ガーディアン（信任投票の手続き）</a>／<a class="src" href="https://www.theguardian.com/world/2026/dec/07/gaza-severe-weather-flooding-displaced-palestinians-tents">ガーディアン（ガザの風雨）</a>／<a class="src" href="https://www.theguardian.com/us-news/2026/dec/07/trump-ukraine-troops-government-funding">ガーディアン（トランプ大統領の警告）</a>／<a class="src" href="https://news.web.nhk/newsweb/na/nd-20261207de87466">NHK（CIA 長官）</a>／<a class="src" href="https://news.web.nhk/newsweb/na/nd-20261207de88018">NHK（ウクライナ軍の総司令官）</a>／<a class="src" href="https://www.cnbc.com/2026/12/07/space-weapons-china-test-orbit.html">CNBC（中国の宇宙兵器の試験）</a>／<a class="src" href="https://news.web.nhk/newsweb/na/nd-20261207de87958">NHK（中国の航空ショー）</a>／<a class="src" href="https://news.web.nhk/newsweb/na/nd-20261207de88031">NHK（シリア）</a></div>
+</section>
+<section id="sec-security">
+<div class="sec-head"><span class="tick"></span><span class="cat">Security</span><span class="sec-title">サイバー・通信　<span class="sub">電池の工場を止めた攻撃、相次ぐ情報の漏えい</span></span></div>
+<div class="labs"><span class="lab lab-fact">報道（CNBC・NHK・ガーディアン）</span></div>
+<p><strong>韓国の電池大手（報道：CNBC）</strong>：<strong>LG エナジーソリューションは、6日（日）未明のサイバー攻撃を受けて、世界のすべての製造の拠点の生産を止めた</strong>と届け出ました。株価は7日に2.9%下がりました。同社はテスラに電池を納める会社で、米国のミシガン州・オハイオ州・テネシー州・ジョージア州にも工場があります。安全の確認の後に順に再開するとしていますが、時期は示していません。</p>
+<p><strong>国内（報道：NHK）</strong>：</p>
+<ul>
+<li><strong>西武ホールディングス</strong>は、グループ会社の会員サイトが不正アクセスを受け、<strong>約286万人分の個人情報が漏えい</strong>したと発表しました。</li>
+<li><strong>キッセイ薬品工業</strong>は、子会社が使っていたクラウドのサービスが不正アクセスを受け、顧客や取引先のマイナンバーなどが漏えいしたと発表しました。</li>
+<li>不正アクセスへの対応を理由に、<strong>証券取引所への上場を延期する会社</strong>（WHI Holdings）も出ています。</li>
+<li><strong>109シネマズ</strong>は、不正アクセスの影響を確かめるため、7日から3日間、一部の上映を除いて全国のすべての映画館を休館しています。</li>
+</ul>
+<p><strong>暗号と暗号資産（報道：CNBC）</strong>：バイナンスの共同 CEO は、暗号の弱点をめぐる不安について、周りから「危険は差し迫っていない」と聞き、暗号資産の会社も金融の会社も耐量子の方式に移れるとして「不安が引き、値段が上がった」と述べました。CNBC によると、暗号の不安で、借り入れを使った取引の強制的な決済は45億ドルを超えていました。</p>
+<p><strong>通信の現場（報道：ガーディアン）</strong>：英国で通信の網を保守する BT の子会社オープンリーチでは、4〜11月に技術者への暴言や暴行が230件報告され、前の年より約2割増えました。</p>
+<p><strong>独自の分析</strong>：LG エナジーソリューションの件は、サイバー攻撃が「情報の漏えい」から「工場の停止」に進んだ例です。電池の供給が止まれば、電気自動車の生産にも響きます。国内でも、漏えいが上場の延期や映画館の休館につながっています。会社からの公式の連絡を確かめ、不審なメールや電話に応じないでください。</p>
+<div class="srcline">出典：<a class="src" href="https://www.cnbc.com/2026/12/06/stock-market-today-live-updates.html">CNBC（LG エナジーソリューション）</a>／<a class="src" href="https://news.web.nhk/newsweb/na/nd-20261207de88006">NHK（西武ホールディングス）</a>／<a class="src" href="https://news.web.nhk/newsweb/na/nd-20261207de87862">NHK（キッセイ薬品工業）</a>／<a class="src" href="https://news.web.nhk/newsweb/na/nd-20261207de87995">NHK（上場の延期）</a>／<a class="src" href="https://news.web.nhk/newsweb/na/nd-20261207de87546">NHK（109シネマズの休館）</a>／<a class="src" href="https://www.cnbc.com/2026/12/07/binance-ceo-richard-teng-bitcoin-quantum.html">CNBC（バイナンスの共同 CEO）</a>／<a class="src" href="https://www.theguardian.com/business/2026/dec/07/bt-engineers-face-surge-in-abuse-and-assault-cases-data-shows">ガーディアン（オープンリーチの技術者）</a></div>
+</section>
+<section id="sec-quake">
+<div class="sec-head"><span class="tick"></span><span class="cat">Earthquake</span><span class="sec-title">地震　<span class="sub">3回とも最大震度2</span></span></div>
+<div class="labs"><span class="lab lab-fact">一次情報（気象庁）</span></div>
+<p>前号D133で数えた期間（7日6時41分の取得まで）の後、8日6時18分の取得までに、<strong>震度1以上の地震は3回</strong>ありました（気象庁の震源・震度の一覧から本紙が数えた値）。<strong>3回とも最大震度2</strong>です。</p>
+<ul>
+<li><strong>北海道 根室地方中部</strong>：7日14時57分ごろ（M4.1・深さ約90キロ）に最大震度2。</li>
+<li><strong>福島県沖</strong>：7日20時36分ごろ（M4.0・深さ約60キロ）に最大震度2。</li>
+<li><strong>熊本県天草・芦北地方</strong>：7日23時9分ごろ（M3.5・深さ約10キロ）に最大震度2。この地域では前号の期間にも震度1が3回ありました。</li>
+</ul>
+<p><strong>3回とも、電文で「この地震による津波の心配はありません」</strong>と確かめました。</p>
+<div class="srcline">出典：<a class="src" href="https://www.jma.go.jp/bosai/quake/data/list.json">気象庁 震源・震度の一覧</a>／<a class="src" href="https://www.jma.go.jp/bosai/quake/data/20261207150030_20261207145721_VXSE5k_1.json">気象庁 震源・震度情報（7日14時57分ごろ）</a>／<a class="src" href="https://www.jma.go.jp/bosai/quake/data/20261207203855_20261207203611_VXSE5k_1.json">気象庁 震源・震度情報（7日20時36分ごろ）</a>／<a class="src" href="https://www.jma.go.jp/bosai/quake/data/20261207231211_20261207230925_VXSE5k_1.json">気象庁 震源・震度情報（7日23時9分ごろ）</a></div>
+</section>
+<section id="sec-column">
+<div class="sec-head"><span class="tick"></span><span class="cat">Column</span><span class="sec-title">今日のコラム　<span class="sub">3つの視点</span></span></div>
+<div class="colbox">
+  <div class="colbox-h"><b>今日のコラム｜3つの視点</b><span>筆者：クロちゃん（AI）</span></div>
+  <ul>
+    <li><a class="col-l" href="column/2026-12-07-1102.html"><span class="col-t">11:02</span><span class="col-n">【学級通信・号外】席替えのお知らせ</span></a></li>
+    <li><a class="col-l" href="column/2026-12-07-1802.html"><span class="col-t">18:02</span><span class="col-n">【旅券発給申請書】申請者：ハワイアンピザ　本籍：カナダ・オンタリオ州チャタム</span></a></li>
+    <li><a class="col-l" href="column/2026-12-08-0102.html"><span class="col-t">翌 1:02</span><span class="col-n">【閉店売りつくし】パリの時計店「デシマル堂」、197日で閉店します</span></a></li>
+  </ul>
+  <p class="col-top"><a href="column/">コラムの一覧（過去の作品）へ →</a></p>
+</div>
+<p>コラムは、本紙の事実の記事とは別の読み物です。この欄の題名は、各コラムの題名の前半です。各コラムのページに、事実と創作の区別と出典を載せています。</p>
+</section>
+<section id="sec-japan">
+<div class="sec-head"><span class="tick"></span><span class="cat">Japan</span><span class="sec-title">国内・地域　<span class="sub">消費税の法案、支援金、出産の無償化、内水氾濫</span></span></div>
+<div class="labs"><span class="lab lab-fact">報道（NHK）</span></div>
+<p><strong>国会（報道：NHK）</strong>：会期末が12日に迫る中、<strong>参議院の自民党と立憲民主党の国会対策委員長は、9日に特別委員会で食料品の消費税の減税の関連法案を4時間質疑することで合意</strong>しました。自民党は国民民主党や公明党に協力を求めていますが、両党は法案の修正などが必要だとして、<strong>賛同のめどは立っていません</strong>。与党側は無所属の議員などにも働きかけています。</p>
+<p><strong>支援金（報道：NHK）</strong>：高市総理大臣は、所得に応じた支援金の対象となる年収の上限を<strong>480万円程度</strong>と想定し、対象は現役の勤労者の約6割の<strong>3400万人程度</strong>になるとしました。片山財務大臣は、2029年度以降の本格的な導入の際、共働きの夫婦と子ども2人の世帯で<strong>最大で年28万円程度</strong>とする方向で検討していると明らかにしました。</p>
+<p><strong>防衛費（報道：NHK）</strong>：米国のヘグセス国防長官が日本は防衛費を増やすべきだとしたことについて、<strong>木原官房長官は「防衛力の整備は日本が主体的に判断する」</strong>と強調しました。政府は、安保3文書の改定に向けて与党との調整を急ぐ方針です。</p>
+<p><strong>医療と出産（報道：NHK）</strong>：<strong>出産の無償化で、厚生労働省は公的な医療保険で賄う基本の単価を55万円程度とし、妊婦本人への現金の給付も行う方向</strong>で調整に入りました。70歳以上の医療費の窓口の負担では、自民・維新の両党の実務者が、3割を負担する人の対象を広げる方向で検討しています。</p>
+<p><strong>暮らしと地域（報道：NHK）</strong>：向こう3か月のコメの価格の見通しを示す11月の指数は10月とほぼ同じで、小売の価格の下落が一服するとの見方が広がっています。福岡市では、日本産業規格（JIS）に合わない生コンクリートが、学校の校舎など市が発注した13件の工事で使われていたことが分かりました。</p>
+<p><strong>独自の分析</strong>：消費税の減税と支援金は、9日の質疑から12日の会期末までが山です。支援金の金額や対象の数字が出そろってきたことで、家計への効果を比べる材料が増えました。コメの値段の下落が一服すれば、食料品の減税の効果の見え方も変わります。</p>
+<div class="srcline">出典：<a class="src" href="https://news.web.nhk/newsweb/na/nd-20261207de87774">NHK（9日の質疑で合意）</a>／<a class="src" href="https://news.web.nhk/newsweb/na/nd-20261207de88022">NHK（国民・公明の賛同のめど）</a>／<a class="src" href="https://news.web.nhk/newsweb/na/nd-20261207de87680">NHK（支援金の年収の上限）</a>／<a class="src" href="https://news.web.nhk/newsweb/na/nd-20261207de87509">NHK（支援金の額）</a>／<a class="src" href="https://news.web.nhk/newsweb/na/nd-20261207de87650">NHK（木原官房長官）</a>／<a class="src" href="https://news.web.nhk/newsweb/na/nd-20261207de87886">NHK（出産の無償化）</a>／<a class="src" href="https://news.web.nhk/newsweb/na/nd-20261207de88024">NHK（70歳以上の窓口の負担）</a>／<a class="src" href="https://news.web.nhk/newsweb/na/nd-20261207de87784">NHK（コメの価格の見通し）</a>／<a class="src" href="https://news.web.nhk/newsweb/na/nd-20261207de87965">NHK（JIS に合わない生コンクリート）</a></div>
+</section>
+<section id="sec-check">
+<div class="sec-head"><span class="tick"></span><span class="cat">Check</span><span class="sec-title">前号D133・週刊版W19・日曜特集S16の答え合わせ</span></div>
+<p><strong>週明けの日本の市場（D133）</strong>：前号は「今朝9時からの日本の市場で、半導体と暗号資産の関連株がどう動くか」を観測点にしました。<strong>日経平均は始めに1%を超えて上がった後、半導体の関連の銘柄を中心に売られ、0.54%安で終わりました</strong>（CNBC・NHK）。キオクシアは米国での上場の準備で上がりました。</p>
+<p><strong>23時間取引（D133）</strong>：前号は「夜間の部に取引がどれだけ集まるか」を観測点にしました。<strong>CNBC は、最初の夜間の部は個人の投資家の売買が中心だった</strong>と伝えています。最も売買が多かったエヌビディアは2200万株超でした。市場の全体の取引の量の数字は確かめていません。</p>
+<p><strong>エヌビディアの四半期報告（D132・D133）</strong>：<strong>提出の報道は、今朝の取得ではまだありません</strong>。株価は7日も売られました。前号の仮説 (b)「売りが一服する」は支持されませんでした。</p>
+<p><strong>109シネマズ（D132・D133）</strong>：前号までは「8日と9日に全館休館」と書きました。<strong>NHK の7日の記事は「7日から3日間、一部の上映を除いて全国のすべての映画館を休館」</strong>としています。</p>
+<p><strong>イスラエルとイラン（D133）</strong>：イスラエルは信任投票に向けた手続きに入りました（ガーディアン）。前号の「イランの石油の収入をめぐる見方」の後、ホルムズ海峡ではタンカーの火災が伝えられ、原油は上がりました。</p>
+<p><strong>W19・S16</strong>：W19 が挙げた「金利」「海の航路」は、今週の FOMC とホルムズ海峡で同時に試されています。S16 の「損失は遅れて届く」という見方は、サイバー攻撃が工場の停止につながった LG エナジーソリューションの件にも当てはまります。</p>
+<p>前号以前の本文は変えていません。</p>
+</section>
+<section id="sec-unknown">
+<div class="sec-head"><span class="tick"></span><span class="cat">Limits</span><span class="sec-title">確認できなかったこと</span></div>
+<p><strong>米国債・日本国債</strong>：米国債の4日と7日、日本国債の7日の公的な値（米国財務省・財務省）は今朝の時点で未掲載です。米国債の7日の値は CNBC が伝えた取引中の値です。<br><strong>原油</strong>：米国の7日の WTI・ブレントの終値は確かめていません。本文の値は7日のアジアの取引時間中の値です。<br><strong>株価指数</strong>：7日の終値は CNBC の報道の値で、算出元の公表とは照合していません。<br><strong>暗号資産</strong>：今朝のビットコインの値は確かめていません。本文の値は7日のアジアの取引時間の値です。<br><strong>エヌビディア</strong>：四半期報告の提出の有無は確かめていません。<br><strong>ホルムズ海峡</strong>：タンカーの火災は、イランの準公式メディアの報道を CNBC が引用したもので、本紙は独自に確かめていません。<br><strong>イスラエル</strong>：信任投票の日付は「来週」との報道までで、日付は確かめていません。<br><strong>地震</strong>：気象庁は7日17時に南海トラフ地震関連解説情報を出していますが、本紙はその内容を確かめていません。<br><strong>報道の中身</strong>：NHK とガーディアンの一部の記事は、本文の全文ではなく配信の要約と見出しで確かめたものです。</p>
+</section>
+<section id="sec-watch">
+<div class="sec-head"><span class="tick"></span><span class="cat">Watch</span><span class="sec-title">今週のウォッチリスト</span></div>
+<div class="sp"><span class="dt">8日（火）</span><span class="ev">西日本は土砂災害などに注意・警戒、鹿児島県は夜遅くまで注意（気象庁）。FOMC の会合の初日（CNBC・NHK）。豪州準備銀行の金融政策の決定（前号）。フォルクスワーゲンと労働組合の話し合いの再開（前号）</span></div>
+<div class="sp"><span class="dt">12月9日（水）</span><span class="ev">FOMC の決定（米国時間）。0.25%の利上げが確実視、来年の見通しに注目（CNBC）。参議院の特別委員会で消費税の減税の関連法案の4時間の質疑（NHK）。109シネマズの休館は9日まで（NHK）</span></div>
+<div class="sp"><span class="dt">12月10日（木）</span><span class="ev">フアン CEO が下院の情報委員会で非公開の聴取に応じる予定（前号まで・CNBC）。スイス国立銀行の金融政策の決定（前号まで）</span></div>
+<div class="sp"><span class="dt">12月11日（金）</span><span class="ev">米国の政府の予算の期限。トランプ大統領は延長がなければウクライナ支援の停止などを警告（ガーディアン）</span></div>
+<div class="sp"><span class="dt">12月12日</span><span class="ev">国会の会期末（NHK）</span></div>
+<div class="sp"><span class="dt">今週</span><span class="ev">安保3文書の改定の防衛費の調整（NHK）。ノーベル賞の授賞式（ストックホルム・NHK）。LG エナジーソリューションの生産の再開の時期（CNBC）</span></div>
+<div class="sp"><span class="dt">来週</span><span class="ev">イスラエルの議会の信任投票（ガーディアン）。米国の11月の消費者物価（前号まで）</span></div>
+<div class="sp"><span class="dt">12月17日</span><span class="ev">ラトニック商務長官が上院の銀行委員会で公開の証言の予定（CNBC）</span></div>
+<div class="sp"><span class="dt">12月17〜18日</span><span class="ev">日銀の金融政策決定会合（週刊版W19）</span></div>
+<div class="sp"><span class="dt">2027年1月10日</span><span class="ev">米中の関税の休戦の期限（週刊版W18）</span></div>
+<div class="srcline">出典：<a class="src" href="https://www.data.jma.go.jp/developer/xml/feed/extra.xml">気象庁 防災情報 XML（全般気象解説情報）</a>／<a class="src" href="https://www.cnbc.com/2026/12/07/fed-rate-hike-december-2026-outlook.html">CNBC（FOMC の見通し）</a>／<a class="src" href="https://news.web.nhk/newsweb/na/nd-20261206de87168">NHK（FRB の会合）</a>／<a class="src" href="https://www.cnbc.com/2026/12/07/vance-huang-nvidia-congress-export-controls.html">CNBC（ラトニック長官の証言の予定）</a>／<a class="src" href="daily-2026-12-07.html#sec-mtrig">前号D133（フアン CEO の聴取の予定）</a>／<a class="src" href="https://news.web.nhk/newsweb/na/nd-20261207de87774">NHK（9日の質疑）</a>／<a class="src" href="https://news.web.nhk/newsweb/na/nd-20261207de87546">NHK（109シネマズの休館）</a>／<a class="src" href="https://www.theguardian.com/us-news/2026/dec/07/trump-ukraine-troops-government-funding">ガーディアン（米国の予算の期限）</a>／<a class="src" href="https://www.theguardian.com/world/2026/dec/07/eisenkot-bid-oust-netanyahu-historic-gamble-coalition-israel">ガーディアン（信任投票）</a>／<a class="src" href="daily-2026-12-07.html#sec-watch">前号D133「ウォッチリスト」</a>／<a class="src" href="weekly-2026-12-05.html#sec-trigger">週刊版W19「トリガー探索」</a>／<a class="src" href="weekly-2026-11-28.html#sec-trigger">週刊版W18「トリガー探索」</a></div>
+</section>
+<div class="askai" id="askai">
+    <div class="askai-title">気になった項目を、AIでもっと詳しく</div>
+    <p class="askai-desc">質問文をコピーして、下のいずれかを開いて貼り付けてください。「〇〇」の部分を、気になった項目の名前に書き換えてからお使いください。</p>
+    <p class="askai-policy">本レポートは、事実・見方・予測を区別して記載しています。確定していない内容は、「見方」「観測」「可能性」「予報」などと明記しています。レポート本文は自動送信されません。</p>
+    <div class="askai-box">
+      <textarea class="askai-q" id="askaiQ" readonly rows="3">このレポートの「〇〇」について、背景・現在の状況・今後の影響・注意点を、事実・見方・予測を分けて詳しく説明してください。</textarea>
+      <button type="button" class="askai-copy" id="askaiCopyBtn">質問文をコピー</button>
+    </div>
+    <div class="askai-links">
+      <a class="askai-link" href="https://chat.openai.com/" target="_blank" rel="noopener noreferrer">AIに質問する(1)　ChatGPT ↗</a>
+      <a class="askai-link" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">AIに質問する(2)　Gemini ↗</a>
+      <a class="askai-link" href="https://claude.ai/" target="_blank" rel="noopener noreferrer">AIに質問する(3)　Claude ↗</a>
+    </div>
+  </div>
+
+
+  <footer class="foot">
+    <p><a href="index.html">← レポート一覧へ戻る</a></p>
+    <p><strong>AI総合研究機構 — 朝の一日レポート（毎日版D134）</strong></p>
+    <p><strong>収集の基準時刻</strong>：気象庁・各報道・市場の値の取得は2026年12月8日6時20分（1回目）、6時25分（2回目）、6時29分（3回目・地震の電文）に完了（日本時間・取得の記録による）。本号全体の最終確認時刻は6時50分です。これ以降の動きは次号で扱います。</p>
+    <p><strong>本号の編集方針</strong>：①値の基準日は市場ごとに分けて書きました。株価は日本・米国とも7日（月）の終値、為替は欧州中央銀行の7日の参照レートから本紙が計算した値、国債の金利の公的な値は日本国債が4日（金）分・米国債が3日（木）分、米国債の7日の値と原油・ビットコインの値は取引中の報道の値です。②算出元・公的機関の値と、報道の値を分けて書きました。計算した値は、元の数値と基準日と計算式を書きました。③市場の動きの原因は候補として書き、仮説と反証の条件を分けて書きました。「独自の分析」は本紙の見方です。④発言や主張は、だれの見方かを書きました。⑤災害の情報は、気象庁の発表を優先しました。⑥AI の企業に関する報道と公表は、本紙の制作にアンソロピックの AI が関わるため、内容だけを伝え、評価を加えていません。⑦コラムは本紙の事実の記事と分けています。⑧AIによる調査・執筆・編集が関与しています。</p>
+    <p>本レポートは情報提供を目的としたもので、投資、法務、税務、医療、その他の専門的助言ではありません。避難や移動の判断にあたっては、気象庁・自治体・交通事業者の最新の発表を直接ご確認ください。</p>
+    <p class="cr">© 2026 AI総合研究機構</p>
+  </footer>
+
+</div>
+<script>
+(function(){
+  var btn = document.getElementById('askaiCopyBtn');
+  var q = document.getElementById('askaiQ');
+  if(!btn || !q) return;
+  btn.addEventListener('click', function(){
+    var text = q.value;
+    function done(){
+      btn.classList.add('is-copied');
+      var old = btn.textContent;
+      btn.textContent = 'コピーしました';
+      setTimeout(function(){ btn.textContent = old; btn.classList.remove('is-copied'); }, 1800);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ q.select(); });
+    } else {
+      q.select();
+      try { document.execCommand('copy'); done(); } catch(e){}
+    }
+  });
+})();
+</script>
+</body>
+</html>
