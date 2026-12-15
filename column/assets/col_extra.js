@@ -1,4 +1,9 @@
-// 「ちょっと寄り道」記事のページの共通の欄 候補 r4 2026-12-15（column/assets/col_extra.js・全記事で1つ）
+// 「ちょっと寄り道」記事のページの共通の欄 候補 r5 2026-12-15（column/assets/col_extra.js・全記事で1つ）
+//   r5（高田代表・GP 12/15「最後の仕上げ・読者向けの表現」）：表示の文だけを変える。仕組み・送り先・通信・欄の動きは r4 のまま
+//     ① 記事の末尾の内部の制作の説明（「執筆：…。原稿は Drive の自動受領の写し…」の段落）を「執筆：クロちゃん」だけにする
+//        （本文の後ろの出典の段落・事実と創作の枠・フッターの注記は変えない。HTML と制作の記録は変えない＝画面の表示だけ）
+//     ② GPちゃんの感想の見出し：「クロちゃんの仲間から」＋小見出し「GPちゃんからの感想」（感想の本文は短くしない・全文を出す）
+//     ④ 読者の感想欄の見出し：「読者のみなさんからの感想」＋案内「みなさんは、どう感じましたか？ ぜひ、感想をお聞かせください。」
 //   r4（代表 12/15「読者向けの時刻表記」）：記事の上の「筆者：…・予定の時刻 YYYY-MM-DD HH:MM（日本時間）」を、読者向けに
 //     「昼のさんぽ｜2026年12月15日 13:31 公開｜筆者：クロちゃん」と出す。公開の時刻は、この記事のページの HTTP の Last-Modified
 //     （サーバーに置いた時刻＝自動公開の placement）を同じサイトから読む（外への通信なし）。読めないときは時刻を出さない（予定の時刻は出さない）。
@@ -35,6 +40,22 @@
       show(j.getUTCFullYear() + '年' + (j.getUTCMonth() + 1) + '月' + j.getUTCDate() + '日 ' + p(j.getUTCHours()) + ':' + p(j.getUTCMinutes()));
     }).catch(function () {});
   })();
+  // r5 ①②④：読者向けの表現（表示の文だけ。欄の中身・数・動きは変えない）
+  (function () {
+    // ① 本文（article#c）のすぐ後ろの「執筆：…。原稿は Drive …」の段落だけを「執筆：<筆者>」に。本文の中の出典の段落は article の中なので対象外
+    var a = document.getElementById('c');
+    var n = a ? a.nextElementSibling : null;
+    if (n && n.tagName === 'P' && n.className === 'src') {
+      var m = /^執筆：([^。]+)。/.exec(n.textContent || '');
+      if (m) n.textContent = '執筆：' + m[1].trim();
+    }
+    // ② GPちゃんの感想の見出し
+    var k = document.querySelector('#ex-kansou > h2');
+    if (k) { k.textContent = 'クロちゃんの仲間から'; k.parentNode.insertBefore(el('h3', 'ex-sub', 'GPちゃんからの感想'), k.nextSibling); }
+    // ④ 読者の感想欄の見出しと案内
+    var w = document.querySelector('#ex-kaku > h2');
+    if (w) { w.textContent = '読者のみなさんからの感想'; w.parentNode.insertBefore(el('p', 'ex-lead', 'みなさんは、どう感じましたか？ ぜひ、感想をお聞かせください。'), w.nextSibling); }
+  })();
   // r3 ③④：見た目（この欄の中だけに効く。本文の色の変数をそのまま使う＝ダーク表示も本文と同じに切り替わる）
   if (!document.getElementById('ex-css')) {
     var css = el('style');
@@ -43,6 +64,8 @@
       '#col-extra{margin:48px 0 0}',
       '#col-extra .ex{margin:0 0 40px;padding-top:24px;border-top:1px solid var(--line)}',
       '#col-extra .ex h2{font-size:20px;line-height:1.5;margin:0 0 .8em;padding-left:10px;border-left:4px solid var(--acc)}',
+      '#col-extra .ex h3.ex-sub{font-size:16.5px;line-height:1.6;margin:0 0 .8em;color:var(--acc)}',
+      '#col-extra .ex-lead{margin:0 0 1.1em;overflow-wrap:anywhere}',
       '#col-extra .ex-b p{margin:0 0 1.1em;overflow-wrap:anywhere}',
       '#col-extra .ex-cs:empty{display:none}',
       '#col-extra .ex-cs{margin:0 0 20px}',
