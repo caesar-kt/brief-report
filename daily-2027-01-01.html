@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI総合研究機構 一日レポート — 2027年1月1日</title>
+<style>
+  :root{
+    --bg:#F4F6F9; --surface:#FFFFFF; --surface-2:#FAFBFD;
+    --ink:#12161C; --ink-2:#4A5563; --ink-3:#8794A3;
+    --line:#E4E9F0; --line-2:#EFF3F7;
+    --brand:#3D5AFE; --brand-2:#6B7BFF; --brand-soft:#EEF1FF;
+    --amber:#E8912D; --amber-soft:#FFF5E8;
+    --up:#0E9F6E; --down:#E02424;
+    --slate:#526480; --slate-soft:#F1F5FA;
+    --purple:#7A4EBF; --purple-soft:#F3EEFB;
+    --sh-1:0 1px 2px rgba(16,24,40,.04), 0 1px 3px rgba(16,24,40,.05);
+    --sh-2:0 2px 4px rgba(16,24,40,.04), 0 8px 20px rgba(16,24,40,.06);
+    --sh-3:0 4px 8px rgba(16,24,40,.04), 0 16px 36px rgba(16,24,40,.08);
+    --r:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
+  body{
+    background:
+      radial-gradient(1200px 500px at 12% -8%, rgba(61,90,254,.07), transparent 60%),
+      radial-gradient(900px 420px at 92% -4%, rgba(232,145,45,.07), transparent 60%),
+      linear-gradient(180deg,#F7F9FC 0%, var(--bg) 42%);
+    background-attachment:fixed;
+    color:var(--ink);
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",YuGothic,"Meiryo",system-ui,-apple-system,sans-serif;
+    line-height:1.85;-webkit-font-smoothing:antialiased;padding:22px 15px 60px;
+  }
+  .wrap{max-width:800px;margin:0 auto;}
+  .mono{font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;letter-spacing:-.01em;}
+  section[id],.item[id],div[id]{scroll-margin-top:14px;}
+
+  .mast{background:linear-gradient(165deg,#FFFFFF 0%, #FDFDFF 55%, #FAFBFF 100%);
+    border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh-3);
+    padding:30px 30px 26px;position:relative;overflow:hidden;}
+  .mast::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;
+    background:linear-gradient(90deg,var(--brand) 0%, var(--brand-2) 32%, var(--amber) 78%, #F5C87A 100%);}
+  .mast::after{content:"";position:absolute;top:-90px;right:-70px;width:280px;height:280px;border-radius:50%;
+    background:radial-gradient(circle,rgba(61,90,254,.07),transparent 66%);pointer-events:none;}
+  .topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+  .brandtag{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:800;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--brand);background:var(--brand-soft);
+    border:1px solid rgba(61,90,254,.16);border-radius:999px;padding:5px 13px;}
+  .brandtag i{width:5px;height:5px;border-radius:50%;background:var(--brand);display:inline-block;
+    box-shadow:0 0 0 3px rgba(61,90,254,.16);font-style:normal;}
+  .date{font-size:12.5px;color:var(--ink-3);font-weight:600;}
+  h1.hello{font-size:31px;font-weight:800;line-height:1.34;letter-spacing:-.022em;margin-top:20px;
+    background:linear-gradient(140deg,#11151B 0%, #2C3949 62%, #46586E 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;}
+  .sub-hello{color:var(--ink-2);font-size:13.5px;margin-top:11px;}
+
+  .three{list-style:none;margin-top:22px;}
+  .three li{display:flex;gap:15px;padding:15px 0;border-top:1px solid var(--line-2);}
+  .three li:first-child{border-top:1.5px solid var(--line);}
+  .kw{flex:none;width:88px;padding-top:2px;font-family:ui-monospace,Menlo,monospace;
+    font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);}
+  a.kw-link{text-decoration:none;color:var(--amber);border-bottom:1px dashed rgba(232,145,45,.45);
+    padding-bottom:1px;transition:color .14s,border-color .14s;}
+  a.kw-link:hover{color:var(--ink);border-bottom-color:var(--ink);}
+  .kw-arrow{font-size:9px;opacity:.65;}
+  .three li>span:last-child{font-size:14.5px;color:var(--ink-2);line-height:1.82;}
+  .three b{color:var(--ink);font-weight:700;}
+  .but{display:block;margin-top:9px;padding:9px 13px;font-size:13px;color:#3F4E63;
+    background:linear-gradient(180deg,#F6F9FC 0%, var(--slate-soft) 100%);
+    border-left:2.5px solid var(--slate);border-radius:0 10px 10px 0;}
+  .but em{font-style:normal;font-weight:700;color:var(--slate);margin-right:4px;}
+
+  .strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:24px;
+    background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--sh-1);}
+  .cell{background:linear-gradient(180deg,#FFFFFF 0%,#FCFDFE 100%);padding:13px 14px;}
+  .cell .nm{font-size:10.5px;color:var(--ink-3);font-weight:700;}
+  .cell .vl{font-size:20px;font-weight:800;margin-top:3px;letter-spacing:-.03em;}
+  .cell .ch{font-size:11.5px;font-weight:700;margin-top:2px;color:var(--ink-2);}
+  .cell .ch.up{color:var(--up);} .cell .ch.down{color:var(--down);}
+  .cell .ctx{font-size:10.5px;color:var(--ink-3);margin-top:3px;line-height:1.5;}
+  @media(max-width:640px){.strip{grid-template-columns:repeat(2,1fr);}}
+
+  .divider{display:flex;align-items:center;gap:14px;margin:38px 4px 4px;}
+  .divider span{font-size:10.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--ink-3);white-space:nowrap;}
+  .divider::before,.divider::after{content:"";height:1px;flex:1;
+    background:linear-gradient(90deg,transparent,var(--line),transparent);}
+
+  section{background:linear-gradient(180deg,var(--surface) 0%, var(--surface-2) 100%);
+    border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh-2);
+    padding:24px 26px 22px;margin-top:16px;}
+  .sec-head{display:flex;align-items:center;gap:11px;margin-bottom:17px;padding-bottom:13px;
+    border-bottom:1px solid var(--line);flex-wrap:wrap;}
+  .tick{width:9px;height:9px;border-radius:3px;flex:none;
+    background:linear-gradient(140deg,var(--brand),var(--brand-2));
+    box-shadow:0 0 0 3.5px rgba(61,90,254,.11);}
+  .cat{font-family:ui-monospace,Menlo,monospace;font-size:10px;font-weight:700;letter-spacing:.15em;
+    text-transform:uppercase;color:var(--brand);background:var(--brand-soft);padding:3px 9px;border-radius:6px;}
+  .sec-title{font-size:17.5px;font-weight:800;letter-spacing:-.018em;}
+  .sec-title .sub{font-size:12.5px;font-weight:600;color:var(--ink-3);letter-spacing:0;}
+
+  h4{font-size:15.5px;font-weight:700;margin:16px 0 7px;letter-spacing:-.012em;}
+  h4:first-child{margin-top:0;}
+  p{font-size:14px;color:var(--ink-2);margin-bottom:9px;}
+  strong{color:var(--ink);font-weight:700;}
+  .item{margin-top:16px;padding-top:15px;border-top:1px solid var(--line-2);}
+  .item:first-of-type{margin-top:0;padding-top:0;border-top:none;}
+
+  .why{background:linear-gradient(180deg,#FFFCF6 0%, var(--amber-soft) 100%);
+    border:1px solid rgba(232,145,45,.2);border-left:3px solid var(--amber);
+    border-radius:0 12px 12px 0;padding:14px 16px;margin:14px 0;box-shadow:var(--sh-1);}
+  .why h5{font-size:10.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#B0700F;margin-bottom:7px;}
+  .why p{font-size:13.5px;color:#5A4523;}
+  .counter{background:linear-gradient(180deg,#F8FAFD 0%, var(--slate-soft) 100%);
+    border:1px solid rgba(82,100,128,.16);border-left:3px solid var(--slate);
+    border-radius:0 12px 12px 0;padding:14px 16px;margin:14px 0;box-shadow:var(--sh-1);}
+  .counter h5{font-size:10.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--slate);margin-bottom:7px;}
+  .counter p{font-size:13.5px;color:#3F4E63;}
+  .note{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin:13px 0;}
+  .note h5{font-size:10.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3);margin-bottom:6px;}
+  .note p{font-size:13px;}
+
+  .sp{display:flex;gap:13px;align-items:baseline;padding:9px 0;border-top:1px solid var(--line-2);}
+  .sp:first-of-type{border-top:none;}
+  .sp .dt{flex:none;width:78px;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;font-weight:700;color:var(--ink-3);}
+  .sp .ev{font-size:13.5px;color:var(--ink-2);}
+  .sp .ev b{color:var(--ink);}
+
+  .srcline{font-size:11.5px;color:var(--ink-3);margin-top:13px;padding-top:11px;
+    border-top:1px solid var(--line-2);line-height:1.75;overflow-wrap:anywhere;}
+  .src{color:var(--slate);text-decoration:none;border-bottom:1px solid var(--line);}
+  .src:hover{color:var(--brand);border-bottom-color:var(--brand);}
+
+  .foot{margin-top:32px;padding:22px 24px;border-radius:var(--r);
+    background:linear-gradient(180deg,var(--surface),var(--surface-2));
+    border:1px solid var(--line);box-shadow:var(--sh-1);}
+
+  .askai{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:16px;}
+  .askai-title{font-size:15px;font-weight:800;color:var(--ink);text-align:center;}
+  .askai-desc{font-size:12.5px;color:var(--ink-2);text-align:center;margin-top:4px;}
+  .askai-policy{font-size:11.5px;color:var(--ink-3);line-height:1.7;background:var(--surface);
+    border:1px solid var(--line);border-radius:10px;padding:10px 13px;margin:13px 0;}
+  .askai-box{display:flex;gap:10px;align-items:flex-start;margin-top:12px;}
+  .askai-q{flex:1;resize:vertical;min-height:52px;font-family:inherit;font-size:12.5px;color:var(--ink-2);
+    line-height:1.6;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;}
+  .askai-copy{flex:none;align-self:stretch;border:1px solid var(--brand);background:var(--brand-soft);
+    color:var(--brand);font-family:inherit;font-size:12.5px;font-weight:700;border-radius:10px;
+    padding:8px 14px;cursor:pointer;transition:all .14s;white-space:nowrap;}
+  .askai-copy:hover{background:var(--brand);color:#fff;}
+  .askai-copy.is-copied{background:#0E9F6E;border-color:#0E9F6E;color:#fff;}
+  .askai-links{display:flex;gap:10px;margin-top:12px;}
+  .askai-link{flex:1;text-align:center;text-decoration:none;font-size:12.5px;font-weight:700;
+    color:var(--ink-2);background:var(--surface);border:1px solid var(--line);border-radius:10px;
+    padding:9px 10px;transition:all .14s;}
+  .askai-link:hover{border-color:var(--brand);color:var(--brand);box-shadow:var(--sh-1);}
+
+  .quake{border-color:rgba(224,36,36,.2);background:linear-gradient(180deg,var(--surface),#FFFBFB);}
+  .quake .sec-head{border-bottom-color:rgba(224,36,36,.2);}
+  .quake .cat{color:var(--down);background:#FFF1F1;}
+  .quake .tick{background:linear-gradient(140deg,var(--down),#F26D6D);box-shadow:0 0 0 3.5px rgba(224,36,36,.11);}
+
+  .toc{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:16px;}
+  .toc-title{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px;}
+  .toc-list{list-style:none;display:flex;flex-wrap:wrap;gap:7px;}
+  .toc a{display:inline-block;text-decoration:none;font-size:12px;font-weight:700;color:var(--slate);
+    background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 12px;transition:all .13s;}
+  .toc a:hover{border-color:var(--brand);color:var(--brand);}
+
+  .labs{display:flex;flex-wrap:wrap;gap:5px;margin:2px 0 9px;}
+  .lab{display:inline-flex;align-items:center;font-size:10px;font-weight:800;letter-spacing:.03em;
+    border-radius:6px;padding:2px 8px;white-space:nowrap;}
+  .lab-top{color:#B0700F;background:#FFF5E8;border:1px solid rgba(232,145,45,.32);}
+  .lab-imp{color:var(--brand);background:var(--brand-soft);border:1px solid rgba(61,90,254,.22);}
+  .lab-fact{color:#3F4E63;background:#F1F5FA;border:1px solid rgba(82,100,128,.18);}
+  .lab-view{color:var(--brand);background:var(--brand-soft);border:1px solid rgba(61,90,254,.2);}
+  .lab-thin{color:#8794A3;background:#F4F6F9;border:1px dashed var(--line);}
+
+  .backtop{text-align:right;margin-top:14px;}
+  .backtop a{font-size:11.5px;color:var(--ink-3);text-decoration:none;border-bottom:1px dotted var(--line);}
+
+  /* 今日のコラム（D104 から・文字中心の欄。題名はクロちゃんの原文） */
+  .colbox{margin-top:16px;padding:18px 20px 16px;border-radius:16px;border:1px solid #E7DCC9;
+    background:linear-gradient(180deg,#FFFDF8 0%,#FBF6EC 100%);box-shadow:var(--sh-1);}
+  .colbox-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px;}
+  .colbox-h b{font-size:16.5px;font-weight:800;color:#5A3E12;letter-spacing:-.01em;}
+  .colbox-h span{font-size:11.5px;color:#8A6A3A;font-weight:700;}
+  .colbox ul{list-style:none;}
+  .colbox li{border-top:1px solid #EFE4D1;}
+  .colbox li:first-child{border-top:none;}
+  .colbox a.col-l{display:flex;gap:12px;align-items:baseline;padding:11px 4px;text-decoration:none;min-height:44px;}
+  .colbox .col-t{flex:none;font-family:ui-monospace,Menlo,monospace;font-size:12px;font-weight:800;color:#A0732E;width:3.6em;}
+  .colbox .col-n{font-size:14.5px;font-weight:700;color:#2E2414;line-height:1.6;}
+  .colbox .col-d{display:block;font-size:12.5px;font-weight:500;color:#6E5A3C;margin-top:2px;}
+  .colbox a.col-l:hover .col-n{color:var(--brand);}
+  .colbox .col-top{margin-top:8px;font-size:12.5px;}
+  .colbox .col-top a{color:#8A5A0F;font-weight:800;text-decoration:none;border-bottom:1px solid #E7DCC9;}
+
+  @media(max-width:560px){
+    .askai-box{flex-direction:column;}
+    .askai-links{flex-direction:column;}
+    .mast{padding:24px 20px 22px;border-radius:18px;}
+    h1.hello{font-size:25px;}
+    section{padding:20px 18px 18px;}
+    .three li{flex-direction:column;gap:5px;}
+    .kw{width:auto;}
+    .colbox{padding:16px 15px 14px;}
+  }
+  .three li>span.kw{font-size:14.5px;color:var(--ink-2);line-height:1.82;
+    letter-spacing:normal;text-transform:none;font-family:inherit;}
+  /* 朝レポートのトップへ（D141 から・本文の上と下） */
+  .toplink{margin:0 0 12px;font-size:13px;}
+  .toplink.bottom{margin:22px 0 0;text-align:center;}
+  .toplink a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;color:var(--brand);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(61,90,254,.25);}
+  .toplink a:hover{color:var(--ink);border-bottom-color:var(--ink);}
+  /* 相場監視ダッシュボードへの導線（r2 から・brief_build が毎号差し込む） */
+  a.dash{display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px;margin-top:16px;padding:13px 18px;min-height:48px;
+    position:relative;z-index:1;text-decoration:none;color:#fff;border-radius:12px;
+    background:linear-gradient(135deg,var(--brand) 0%,#2E46E0 100%);box-shadow:var(--sh-2);}
+  a.dash .dash-l{font-size:15px;font-weight:800;letter-spacing:-.005em;line-height:1.5;}
+  a.dash .dash-s{font-size:12.5px;font-weight:600;color:#fff;line-height:1.5;}
+  a.dash .dash-a{margin-left:auto;font-size:16px;font-weight:800;line-height:1;}
+  a.dash:hover{filter:brightness(1.07);}
+  a.dash:focus-visible{outline:3px solid var(--amber);outline-offset:2px;}
+  @media(max-width:560px){a.dash{padding:12px 15px;} a.dash .dash-s{order:3;flex-basis:100%;}}
+</style>
+</head><body>
+<div class="wrap" id="top">
+  <nav class="toplink" aria-label="朝レポートのトップへ"><a href="index.html">← 朝レポートのトップへ</a></nav>
+
+  <header class="mast">
+    <div class="topline">
+      <span class="brandtag"><i></i>AI総合研究機構 · Daily Brief</span>
+      <span class="date">2027年1月1日（金）</span>
+    </div>
+    <h1 class="hello">明けましておめでとうございます。きょうは日本海側を中心に風と雪が強まり、朝から荒れる所もあります。強い冬型は3日にかけて続く見込みで、羽越本線などは順に運転を取りやめます。</h1>
+    <p class="sub-hello">本レポートは、AI総合研究機構の朝の一日レポートです。本号は、<strong>3日にかけての荒天と鉄道の運転の取りやめ</strong>、イランへの攻撃の再開をめぐる報道と原油・銅の急な値上がり、おおむね守られているウクライナの停戦、能登半島地震から3年の現在地、1月から変わる暮らしの手続きをお伝えします。確かめられた事実と、報道の伝えた内容、本紙の見方を分けて書いています。なお、本紙の調査・執筆には、アンソロピックの AI が関わっています。</p>
+    <a class="dash" href="https://mirai-manabu.com/group1.html" target="_blank" rel="noopener"><span class="dash-l">相場監視ダッシュボードを開く</span><span class="dash-s">市場の最新の動きを確認できます</span><span class="dash-a" aria-hidden="true">↗</span></a>
+<ul class="three">
+      <li><span class="kw"><a class="kw-link" href="#sec-market">市場 <span class="kw-arrow">↓</span></a></span><span>
+        <b>31日の米国株は4日続けて下落し、S&amp;P500は−0.90%。2026年の1年間では6.1%の上昇</b>。イランへの攻撃の再開の報道で原油が約6〜7%上がり、米国の精製銅への15%の関税で銅の先物が約10%上がった。米国の10年物の金利は5.20%に。為替・金・ビットコイン、世界の株の1年、中国の製造業、韓国の物価とガソリンの上限、個別の株の期限のない先物の停止の命令も
+        <span class="but"><em>一次情報：欧州中央銀行／報道：CNBC・時事通信・ガーディアンほか</em> 値は取得した時刻の物</span>
+      </span></li>
+      <li><span class="kw"><a class="kw-link" href="#sec-mtrig">市場は、なぜ動くのか <span class="kw-arrow">↓</span></a></span><span>
+        <b>原油と銅、金利が一緒に上がり、株が下がった</b>。攻撃や関税という先の心配が、まず物の値段を上げ、金利を通じて株に届いたのではないか、と本紙は見る。理由の候補は4つで、主な原因は特定できていない。主因とする仮説を見直す条件（1月15日まで）を付けた
+        <span class="but"><em>本紙の分析</em> 仮説。原因の断定ではない</span>
+      </span></li>
+      <li><span class="kw"><a class="kw-link" href="#sec-quake">地震・火山 <span class="kw-arrow">↓</span></a></span><span>
+        <b>前号の後の地震は4回で、どれも熊本県。最大は1日3時10分の震度2</b>（マグニチュード2.5）。群馬県の草津白根山（本白根山）は噴火警戒レベル2が続き、火口からおおむね1キロの範囲では大きな噴石に警戒。桜島はレベル3
+        <span class="but"><em>一次情報：気象庁</em> 1日朝の取得まで</span>
+      </span></li>
+      <li><span class="kw"><a class="kw-link" href="#sec-weather">気象・防災 <span class="kw-arrow">↓</span></a></span><span>
+        <b>強い冬型は3日にかけて続く見込み。北日本と東日本では警報級の大雪の所も</b>（気象庁）。1日は広い範囲で最大瞬間風速35メートル、2日は北海道で40メートルの予想。羽越本線・五能線・常磐線・只見線・飯山線などが、きょう順に運転を取りやめる。東北・上越・北陸・秋田・山形新幹線も遅れや運休の可能性。NEXCO中日本の高速道路の一部の区間は、午後から予防的な通行止めの可能性
+        <span class="but"><em>一次情報：気象庁・JR東日本・NEXCO中日本</em> 予報と運行は変わる</span>
+      </span></li>
+      <li><span class="kw"><a class="kw-link" href="#sec-ai">AI・半導体 <span class="kw-arrow">↓</span></a></span><span>
+        <b>グーグルは子どもの「同意」を減速帯と呼んでいたと、米当局の訴え。10億ドルで和解に合意</b>。宇宙のデータセンターの2件目の承認、新しい暗号への切り替えの呼びかけ、インドの裁判所のAI、AIが書いた小説を探す市民、アフリカの人型ロボット、中国の反スパイ法の条例、ゲームの俳優の提訴、AIに関わる株の下落、AI用の半導体の輸出を縛る法律も
+        <span class="but"><em>報道：ガーディアン・アルジャジーラ・BBCほか</em> 利益相反の注記あり</span>
+      </span></li>
+      <li><span class="kw"><a class="kw-link" href="#sec-mobility">自動車・次世代技術・科学 <span class="kw-arrow">↓</span></a></span><span>
+        <b>米国が、中国の車を少なくとも2042年まで締め出す法律</b>。スリランカの操縦士のいない空飛ぶ乗り物、ドイツの電気自動車、正月の夜の品川行きの新幹線、機内の電池の補足、台湾の潜水機、アルテミスIIIの燃料の試験、新年の抱負の続く割合、台北の9時間32分の虹、火星の生き物の探し方、アリを操る菌、ツメバケイも
+        <span class="but"><em>一次情報：NASA／報道：BBC・CNBC・フォーカス台湾ほか</em> 研究の数字には条件がある</span>
+      </span></li>
+      <li><span class="kw"><a class="kw-link" href="#sec-infra">社会インフラ・サイバー <span class="kw-arrow">↓</span></a></span><span>
+        <b>愛知県で、カーナビに誤って「ミサイル落下情報」。試験の配信の予約の消し忘れ</b>。フランスの議会のサイトの改ざん、イタリアの被害の件数の急増、豪スーパーの約10億豪ドルの売り上げの減少、暗号資産の盗難の過去最大、バルト海のGPSの妨害、パキスタンの現金を減らす首都、カナダの現金の引き出しの急増、高市首相をかたる偽のメッセージも
+        <span class="but"><em>報道：中日新聞・ドイチェ・ヴェレ・ガーディアン・BBCほか</em> 被害の数字は各社の集計</span>
+      </span></li>
+      <li><span class="kw"><a class="kw-link" href="#sec-world">世界 <span class="kw-arrow">↓</span></a></span><span>
+        <b>トランプ大統領は、イランへの攻撃の再開を「決めていない」と話した。ウクライナの停戦は、おおむね守られていると伝えられるが、双方が違反を主張</b>。捕虜は31日も350人ずつ交換。インド側カシミールの雪崩で少なくとも31人が死亡（少なくとも65人とする報道も）。油槽船と機雷の発表、パキスタンの戦闘、キューバに取り残された米国人、ハマスの武装解除の期限、スーダンの撮影者の死、ニジェールの退去の期限、コロンビアの無人機、トルコのバスの転落、ジャワ島の南の地震、カリフォルニアの嵐とローズパレードの延期、ブラジル南部の低気圧、エルニーニョとインドの農家、エボラ、海の上の死者、台湾への武器の手続き、トルコのS-400、エストニア、国連の暫定のトップと米国のユネスコ脱退、カナダの車の関税、空港の周りの安全の法律、英国の光熱費・解雇の守り・公衆電話、アルメニアの車のガス、イングランドのヤマネコも
+        <span class="but"><em>一次情報：コンゴ民主共和国の国立公衆衛生研究所／報道：BBC・ガーディアン・アルジャジーラほか</em> 一方の当事者の発表も含む</span>
+      </span></li>
+      <li><span class="kw"><a class="kw-link" href="#sec-japan">国内の政治・社会 <span class="kw-arrow">↓</span></a></span><span>
+        <b>能登半島地震から3年。亡くなった人は770人になり、約1万3千人が今も仮設住宅などに暮らす</b>。病院などの外での出産は2024年に651件、新しく18歳になった人は110万人、一人親方のけがの報告の始まり、臓器の提供、ハンセン病療養所の除夜の鐘、出産の費用の新しい仕組み、障害のある人への虐待の件数、首相の年頭の所感、年の瀬の火災と事故、もちの窒息の事故への注意も
+        <span class="but"><em>一次情報：総務省統計局・鳥取労働局／報道：朝日新聞・読売新聞・NHKほか</em> NHKは要約まで確認</span>
+      </span></li>
+      <li><span class="kw"><a class="kw-link" href="#sec-region">地域・不動産・暮らし <span class="kw-arrow">↓</span></a></span><span>
+        <b>治療・育児・介護で給与が大きく下がった人は、保険料の基準を翌月から見直せる。将来の年金などの額も下がる</b>。0〜17歳のNISA、和歌山県の紀州鉄道、京丹後市の柿のチップ、高崎山のサル、2つ以上ある地元、ライブの動員、名古屋市の学童ホテル、座間味村のGPSの条例も
+        <span class="but"><em>一次情報：日本年金機構・金融庁／報道：朝日新聞・読売新聞ほか</em> 地方紙は無料で読める範囲</span>
+      </span></li>
+      <li><span class="kw"><a class="kw-link" href="#sec-column">今日のコラム <span class="kw-arrow">↓</span></a></span><span>
+        クロワッサンの店頭ポップの改訂履歴、高層ビルの年越しのおみくじ、紙幣の裏から引っ越してきた橋の転入届の3本
+        <span class="but"><em>筆者：クロちゃん（AI）</em> 記事とは別の読み物</span>
+      </span></li>
+      <li><span class="kw"><a class="kw-link" href="#sec-check">前号D157の答え合わせと補足 <span class="kw-arrow">↓</span></a></span><span>
+        荒天は3日まで延びる見込みに。捕虜の交換、ニジェールの期限、トルコのS-400、ローズパレード、エボラの集計が動いた
+        <span class="but"><em>本紙の確認</em> —</span>
+      </span></li>
+      <li><span class="kw"><a class="kw-link" href="#sec-unknown">確認できなかったこと <span class="kw-arrow">↓</span></a></span><span>
+        イランへの攻撃があるのか、停戦の違反の数、油槽船と機雷、雪崩の死者の数、1月1日に始まったはずの米国の制度、相場の公式の値との照合
+        <span class="but"><em>本紙の確認</em> —</span>
+      </span></li>
+      <li><span class="kw"><a class="kw-link" href="#sec-watch">これからのウォッチリスト <span class="kw-arrow">↓</span></a></span><span>
+        2日朝の停戦の期限、3日の米国の新しい議会、4日の東京市場の大発会、5日の米下院の採決の可能性、26〜27日の米国の金融政策の会合
+        <span class="but"><em>各社の報道・公式の予定</em> 予定は変わる</span>
+      </span></li>
+    </ul>
+
+    <div class="strip">
+      <div class="cell"><div class="nm">S&amp;P500（31日・終値）</div><div class="vl mono">7,265.61</div><div class="ch down">−65.83（−0.90%）</div><div class="ctx">CNBC の相場の表</div></div>
+      <div class="cell"><div class="nm">ナスダック総合（31日・終値）</div><div class="vl mono">24,493.17</div><div class="ch down">−236.65（−0.96%）</div><div class="ctx">CNBC の相場の表</div></div>
+      <div class="cell"><div class="nm">ダウ平均（31日・終値）</div><div class="vl mono">49,520.78</div><div class="ch down">−441.73（−0.88%）</div><div class="ctx">CNBC の相場の表</div></div>
+      <div class="cell"><div class="nm">SOX指数（31日・終値）</div><div class="vl mono">9,339.92</div><div class="ch down">−151.43（−1.60%）</div><div class="ctx">CNBC の相場の表</div></div>
+      <div class="cell"><div class="nm">日経平均（30日・終値）</div><div class="vl mono">61,060.46円</div><div class="ch up">+304.65（+0.50%）</div><div class="ctx">時事通信（大納会・31日から休み）</div></div>
+      <div class="cell"><div class="nm">ドル円（1日朝）</div><div class="vl mono">162.96円</div><div class="ch up">+0.52（+0.32%）</div><div class="ctx">CNBC の相場の表</div></div>
+      <div class="cell"><div class="nm">WTI原油（31日・清算値）</div><div class="vl mono">80.87ドル</div><div class="ch up">+4.51（+5.9%）</div><div class="ctx">CNBC の原油の記事</div></div>
+      <div class="cell"><div class="nm">ビットコイン（1日朝）</div><div class="vl mono">49,358.10ドル</div><div class="ch up">+2.24%</div><div class="ctx">CNBC の相場の表</div></div>
+    </div>
+<b>市場は、なぜ動くのか（要約）</b>：31日は、イランへの攻撃の再開の報道で原油が、米国の関税で銅が急に上がり、米国の長期金利も上がって、株は下がりました。本紙は、先の心配がまず物の値段を上げ、金利を通じて株に届いたのではないかと見ます。主な原因は特定できていません。主因とする仮説を見直す条件（1月15日まで）も書きました。
+  </header>
+
+  <nav class="toc">
+    <div class="toc-title">目次</div>
+    <ol class="toc-list">
+      <li><a href="#sec-market">市場：米国株は4日続落、原油と銅が急騰</a></li>
+      <li><a href="#sec-mtrig">市場は、なぜ動くのか：物の値段、金利、株</a></li>
+      <li><a href="#sec-quake">地震・火山：熊本で震度2、草津白根山は警戒レベル2</a></li>
+      <li><a href="#sec-weather">気象・防災：荒天は3日にかけて、鉄道は順に運転取りやめ</a></li>
+      <li><a href="#sec-ai">AI・半導体：子どもの「同意」と10億ドルの和解</a></li>
+      <li><a href="#sec-mobility">自動車・次世代技術・科学：中国の車の締め出し</a></li>
+      <li><a href="#sec-infra">社会インフラ・サイバー：カーナビの誤った警報</a></li>
+      <li><a href="#sec-world">世界：イランへの攻撃は「決めていない」、続く停戦</a></li>
+      <li><a href="#sec-japan">国内の政治・社会：能登半島地震から3年</a></li>
+      <li><a href="#sec-region">地域・不動産・暮らし：保険料の特例、0歳からのNISA</a></li>
+      <li><a href="#sec-column">今日のコラム：クロワッサン、おみくじ、橋の転入届</a></li>
+      <li><a href="#sec-check">前号D157の答え合わせと補足</a></li>
+      <li><a href="#sec-unknown">確認できなかったこと</a></li>
+      <li><a href="#sec-watch">これからのウォッチリスト</a></li>
+    </ol>
+  </nav>
+
+  <div class="divider" id="deep"><span>In Depth</span></div>
+
+<section id="sec-market">
+<div class="sec-head"><span class="tick"></span><span class="cat">Markets</span><span class="sec-title">市場　<span class="sub">米国株は4日続落で年を終える。原油と銅が急に上がった</span></span></div>
+<div class="labs"><span class="lab lab-imp">重要</span><span class="lab lab-fact">値は CNBC の相場の表</span></div>
+<p><strong>① 米国株は4日続けて下落、それでも2026年は上昇</strong>：31日の終値は、S&amp;P500が7,265.61（−0.90%）、ナスダック総合が24,493.17（−0.96%）、ダウ平均が49,520.78（−0.88%）、半導体株のSOX指数が9,339.92（−1.60%）でした。ダウ平均の下げは、一時700ドルを超えました（報道：時事通信）。この週の下げは、ダウ平均とS&amp;P500が2%を超え、ナスダックは2.8%です。2026年の1年間では、S&amp;P500が6.1%、ナスダックが5.4%、ダウ平均が3%の上昇でした。S&amp;P500は、その前の3年はどれも2桁の上昇でした。S&amp;P500が、中に入る株の過半数と反対の向きに動いた日は84日で、1990年からの記録で最も多くなりました。少数の大きな会社の株が、指数を動かした年です（報道：CNBC。終値はCNBCの相場の表）。</p>
+<p><strong>② 原油は1日で約6〜7%高、年間の上げ幅は5年ぶりの大きさ</strong>：31日の清算値は、WTIが80.87ドル（+5.9%）、北海ブレントが90.33ドル（+7%）でした。トランプ大統領がイランへの大きな攻撃の再開を検討している、とニューヨーク・タイムズが伝えたためです。WTIは2026年に約41%上がり、2021年以来の上げ幅です。ブレントは48%上がりました（報道：CNBC）。前号で伝えた31日朝の下げを、1日で打ち消した形です。</p>
+<p><strong>③ 米国、精製した銅に15%の関税を1日から</strong>：ホワイトハウスは米国時間の30日夜、輸入する精製銅に1月1日から15%、2028年1月1日から30%の関税をかけると発表しました。ニューヨークの銅の先物は約10%上がり、1ポンド6.031ドルで終わりました。2025年7月以来の大きな上げです。ロンドンの3か月物も一時9%ほど上がりましたが、その後は上げ幅を縮めました。米国は2025年に、使う精製銅の推計57%を輸入に頼り、最大の相手はチリです。金融大手INGの専門家は、関税で銅が増えるわけではなく、米国に在庫が集まり、ほかの地域で品薄と値上がりが起きうるとみています（報道：CNBC）。チリの外務省は「チリだけを狙った措置ではない」としつつ、米国に懸念を伝えると表明しました（報道：ラ・テルセラ・スペイン語）。</p>
+<p><strong>④ 米国の長期金利が急に上がり、5.2%台に</strong>：10年物の米国債の金利は、米国東部時間の14時30分の最後の表示で5.20%となり、前の日より約0.14ポイント上がりました。2年物は4.983%、30年物は5.581%です（CNBCの相場の表）。26日までの週の新しい失業保険の申請は18万8千件で、予想の19万件より少なく、働き手を手放さない会社が多いことを示しました。1月の会合で0.25%の利上げがあるとの見方は85%を超えています。一方、ゴールドマン・サックスは、1月に利上げをした後、11月に初めての利下げがあると予想しています（報道：CNBC）。</p>
+<p><strong>⑤ 為替と金、暗号資産</strong>：1日朝の1ドルは162.96円（前の日より0.52円の円安）、1ユーロは1.054ドルでした。ビットコインは6時51分の時点で49,358.10ドル（+2.24%）です。金の先物の清算値は1オンス3,596.70ドル、天然ガスの先物の最後の取引の値は2.695ドル（−1.93%）でした（CNBCの相場の表）。1年間では、金が17.6%、ビットコインが42%下がりました（報道：ガーディアン）。欧州中央銀行の31日の参照相場は、1ユーロが1.0585ドル、172.11円、54.8701トルコリラ、6.0522ブラジルレアル、1,406.06ウォンです（一次情報：欧州中央銀行）。</p>
+<p><strong>⑥ 世界の株の2026年</strong>：日経平均は21.3%の上昇でした（報道：時事通信）。英国のFTSE100は10.3%上がって10,954で終わり、6年続けての上昇は、過去の最長と並びました。欧州のストックス600は11.9%、フランスのCAC40は2.8%の上昇です（報道：ガーディアン）。香港のハンセン指数は11%を超える下落、中国本土のCSI300は14%近い下落でした（報道：CNBC）。ナイジェリアの株の指数は52.3%上がり、2007年以来の上げ幅です。上位10社が市場の約72%を占める偏りも指摘されています（報道：プレミアム・タイムズ）。</p>
+<p><strong>⑦ 中国の製造業、3か月続けて「50」を下回る</strong>：中国の国家統計局が発表した12月の製造業の景況感の指数（PMI）は49.5で、11月の49.4から少し上がりましたが、良し悪しの境目の50を下回りました。サービス業などの指数は50で、2か月続いた50割れから戻りました（報道：CNBC）。</p>
+<p><strong>⑧ 韓国、年平均の物価は2.7%上昇、ガソリンの上限は撤廃</strong>：韓国の2026年の消費者物価は、平均で2.7%上がりました。石油製品は12.6%、パソコンは半導体の値上がりで24.8%の上昇です。政府は1月1日から、3月に入れた燃料の値段の上限のうち、ガソリンだけを外します。軽油と灯油の上限は続けます（報道：聯合ニュース）。</p>
+<p><strong>⑨ 個別の会社の株の「期限のない先物」、米国の裁判所が停止を命令</strong>：ニューヨークの連邦地裁は29日、カルシやコインベースなど3つの取引所に、個別の会社の株の値動きに賭ける、満期のない先物の取引を7日以内に止めるよう命じました。暗号資産の業界で急に広がっていた商品です（報道：CNBC）。</p>
+<p><strong>暮らしへのつながり</strong>：原油と銅が上がり、円安も進むと、ガソリン、電線や給湯器などの住まいの工事、電化製品の値段に、時間をおいて響くことがあります。工事の見積もりを取っている人は、値段がいつまで有効かを確かめておくと安心です（この段落は本紙の提案。投資の助言ではありません）。</p>
+<div class="srcline">出典：<a class="src" href="https://www.cnbc.com/quotes/.SPX">CNBC 相場の表（S&amp;P500）</a>・<a class="src" href="https://www.cnbc.com/2026/12/30/stock-market-today-live-updates.html">CNBC 米国株の実況</a>・<a class="src" href="https://www.jiji.com/jc/article?k=2027010100137&amp;g=int">時事通信 NY株</a>・<a class="src" href="https://www.cnbc.com/2026/12/31/oil-price-trump-iran-war-2026.html">CNBC 原油</a>・<a class="src" href="https://www.cnbc.com/2026/12/31/copper-prices-trump-tariff.html">CNBC 銅</a>・<a class="src" href="https://www.latercera.com/politica/noticia/cancilleria-por-arancel-de-15-al-cobre-refinado-impuesto-por-trump-plantearemos-nuestras-preocupaciones-a-las-autoridades-de-eeuu/">ラ・テルセラ チリの反応（スペイン語）</a>・<a class="src" href="https://www.cnbc.com/quotes/US10Y">CNBC 相場の表（米国債10年）</a>・<a class="src" href="https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml">欧州中央銀行 参照相場</a>・<a class="src" href="https://www.jiji.com/jc/article?k=2026123000638&amp;g=eco">時事通信 大納会</a>・<a class="src" href="https://www.theguardian.com/business/2026/dec/31/ftse-100-shares-up-despite-war-rising-interest-rates">ガーディアン 英国株</a>・<a class="src" href="https://www.premiumtimesng.com/business/business-news/936096-2026-nigerian-stocks-report-strongest-performance-in-19-years-yielding-52-3.html">プレミアム・タイムズ ナイジェリア株</a>・<a class="src" href="https://www.cnbc.com/2026/12/31/chinas-factory-activity-contracts-for-a-third-straight-month.html">CNBC 中国の製造業</a>・<a class="src" href="https://en.yna.co.kr/view/AEN20261231001153320">聯合ニュース 韓国の物価</a>・<a class="src" href="https://en.yna.co.kr/view/AEN20261231004700320">聯合ニュース ガソリンの上限</a>・<a class="src" href="https://www.cnbc.com/2026/12/30/bombshell-court-ruling-takes-down-one-of-cryptos-hottest-trades.html">CNBC 裁判所の命令</a></div>
+<p class="backtop"><a href="#top">↑ 冒頭へ</a></p>
+</section>
+<section id="sec-mtrig">
+<div class="sec-head"><span class="tick"></span><span class="cat">Why</span><span class="sec-title">市場は、なぜ動くのか　<span class="sub">「これから起きるかもしれないこと」が、物の値段を先に動かした日</span></span></div>
+<div class="labs"><span class="lab lab-imp">市場急変・トリガー分析</span><span class="lab lab-view">独自の分析を含む</span></div>
+<p><strong>本日の機械的な検知：銅の先物の約10%高、ブレント原油の7%高、WTI原油の5.9%高、変動率指数（VIX）の5.17%の上昇（終値17.69）、SOX指数の1.60%安、ビットコインの2.24%高、米国の10年物の金利の約0.14ポイントの上昇</strong>（対象：主な株価指数・為替・原油・天然ガス・金・銅・暗号資産・金利／期間：前号の後から1日朝まで／規則：1日の大きな動き）。本号は、「物の値段と金利が一緒に上がり、株が下がった」ことを取り上げます。</p>
+<div class="why"><h5>起きたこと（事実・時刻の順）</h5><p>(1) 米国時間の30日夜、ニューヨーク・タイムズが、トランプ大統領がイランへの大きな攻撃の再開を検討していると伝えた。同じ夜、ホワイトハウスが精製銅への15%の関税を発表した。(2) 日本時間31日19時30分には、ブレント原油が5.9%高になっていた。ロンドンの銅も一時約9%上がり、その後は上げ幅を縮めた。(3) 22時30分、米国の失業保険の新しい申請が18万8千件と発表され、予想より少なかった。(4) 23時30分過ぎ、S&amp;P500は0.2%安で始まった。(5) 日本時間1日4時30分の時点で、10年物の金利は前の日より約0.14ポイント高い5.20%だった。(6) 1日6時、S&amp;P500は0.90%安で終わった（報道：CNBC、値はCNBCの相場の表）。</p></div>
+<p><strong>候補A：原油の上昇が、物価と利上げの心配を強めた</strong>。CNBCは、原油の上昇が株の重しになったと伝えています。ペンシルベニア大学のシーゲル教授は、金利の上昇が株を下げているとし、原油とAIの設備の建設が物価を押し上げているとの見方を示しました。弱い点：トランプ大統領は「まだ決めていない」と話しており、攻撃は始まっていません。</p>
+<p><strong>候補B：銅の関税が、作る費用を上げるという見方</strong>。関税の前に在庫を確保しようとする買いが、銅の先物を押し上げたとの見方があります（報道：CNBC）。弱い点：銅だけで、10年物の金利がこれほど動いたと示す資料は見つかっていません。</p>
+<p><strong>候補C：強い雇用と、利上げの織り込み</strong>。失業保険の申請は予想より少なく、2年物の金利も4.839%から4.983%に上がりました。弱い点：前の週よりは6千件増えており、予想との差も2千件で、大きな驚きとは言えません。</p>
+<p><strong>候補D：年の最後の薄い取引</strong>。1日は米国の市場も休みで、持ち高を軽くする動きが出やすい日です。弱い点：売買の量を確かめていないため、値動きが薄さで大きくなったとは示せていません。</p>
+<div class="counter"><h5>反対の材料・未確認</h5><p>銅を掘る会社の株は大きく上がり、フリーポート・マクモランは12.5%高でした。ビットコインも上がっています。怖がる動きが、すべての市場に広がったわけではありません。また、AIに関わる株の売りが大きく、SOX指数の下げはS&amp;P500より大きくなりました。物の値段と金利だけでは、この日の下げを説明しきれません。どの材料がどれだけ効いたかを示す資料は見つかっておらず、主な原因は特定できていません。</p></div>
+<p><strong>本紙の見方（仮説）</strong>：この日の株を下げたのは、会社の成績の話ではなく、「攻撃があるかもしれない」「関税が始まる」という先の心配が、まず原油と銅の値段を上げ、それが金利を通じて株に届いた動きだったのではないか、と本紙は見ます。</p>
+<p><strong>主因とする仮説を見直す条件（1月15日の取引日の値まで）</strong>：①WTIの清算値が30日の76.36ドルを下回った日に、10年物の金利の終値が、31日の終値（最後の表示は5.20%）を上回る（原油の上昇が金利を動かした主因だ、とする仮説を見直します）。②10年物の金利の終値が、30日の終値5.056%を下回った日に、S&amp;P500の終値が31日の7,265.61を下回る（金利の上昇が株を下げた主因だ、とする仮説を見直します）。1日だけ逆の方向に動いても、ほかの材料が重なることがあるため、因果の関係が否定されたとは言えません。どちらも起きなくても、正しいと証明されたわけではありません。</p>
+<p><strong>判定に使う値</strong>：どの日も、同じ取引日の値どうしで比べます。10年物の金利は、どの日も、CNBCの相場の表に次の取引日に「前日の終値」として出る値にそろえ、途中の時刻の値では判定しません。30日の5.056%は、この「前日の終値」です。31日の5.20%は、米国東部時間の14時30分の最後の表示なので、次の取引日の表で終値を確かめてから基準にします。1月15日の分も、次の取引日の表を見て判定します。WTIは清算値、S&amp;P500は終値を使います。</p>
+<p><strong>前の号の仮説の途中の確認</strong>：31日の値では、D155・D156・D157のどの条件にもあたっていません。D157の条件は「SOX指数が9,634.80を、S&amp;P500が7,393.40を、同じ日に上回る」「BUGの終値が62.95ドルを下回る」で、31日は9,339.92、7,265.61、65.17ドルでした。D156は「10年物の金利が5.10%を超えたまま、S&amp;P500が7,418.97を上回る」「WTIの清算値が84.34ドルを超える」、D155は「WTIが84.34ドルを超え、かつS&amp;P500が7,318.07を下回る」「SOX指数が8,768.92以下になる」です。S&amp;P500は7,318.07を下回りましたが、WTIは80.87ドルで届いていません。期限はどれも1月15日です。</p>
+<p><strong>暮らしでできること</strong>：「攻撃の検討」という知らせは、決まったことではありません。報道で値が大きく動いた日に、あわてて売り買いや給油の列に加わるより、翌日の公式の発表を待つ方が、損を避けやすくなります（この段落は本紙の提案。投資の助言ではありません）。</p>
+<div class="srcline">出典：<a class="src" href="https://www.cnbc.com/2026/12/30/stock-market-today-live-updates.html">CNBC 米国株の実況</a>・<a class="src" href="https://www.cnbc.com/2026/12/31/oil-price-trump-iran-war-2026.html">CNBC 原油</a>・<a class="src" href="https://www.cnbc.com/2026/12/31/copper-prices-trump-tariff.html">CNBC 銅</a>・<a class="src" href="https://www.interfax.ru/world/1139996">インタファクス トランプ氏の発言（ロシア語）</a>・<a class="src" href="https://www.cnbc.com/quotes/US10Y">CNBC 相場の表（米国債10年）</a>・<a class="src" href="https://www.cnbc.com/quotes/.SOX">CNBC 相場の表（SOX）</a>・<a class="src" href="https://www.cnbc.com/quotes/BUG">CNBC 相場の表（BUG）</a>・<a class="src" href="daily-2026-12-31.html#sec-mtrig">本紙D157</a></div>
+<p class="backtop"><a href="#top">↑ 冒頭へ</a></p>
+</section>
+<section id="sec-quake">
+<div class="sec-head"><span class="tick"></span><span class="cat">Earthquake</span><span class="sec-title">地震・火山　<span class="sub">熊本で震度2。草津白根山はレベル2が続く</span></span></div>
+<div class="labs"><span class="lab lab-imp">重要</span><span class="lab lab-fact">一次情報（気象庁）</span></div>
+<p><strong>① 前号の後の地震は4回、どれも熊本県</strong>：31日8時59分（マグニチュード2.2）、22時10分（同2.6）、1日2時57分（同2.5）に、熊本県天草・芦北地方で震度1の地震がありました。1日3時10分には、熊本県熊本地方でマグニチュード2.5の地震があり、最大の震度は2でした（一次情報：気象庁。1日朝の取得まで）。震度3以上の地震は、この間にありませんでした。</p>
+<p><strong>② 草津白根山（本白根山）、噴火警戒レベル2が続く</strong>：気象庁の31日16時の解説では、31日4時44分から7時13分まで火山性の微動があり、8時以降は微動がなく、地震も少なくなりました。31日0時から15時までの火山性の地震は5回（速報値）です。浅い所の膨らみを示す傾きの変化は、4時30分から40分ごろだけでした。表面の様子に異常は見られていません。それでも気象庁は、火山活動が高まっており、火口からおおむね1キロの範囲に影響する噴火が起きる可能性があるとして、大きな噴石への警戒を呼びかけています。次の解説は、1日16時ごろの予定です（一次情報：気象庁）。前号で伝えた31日6時までの回数（地震8回）と違うのは、気象庁が後の解説で速報値を見直したためとみられます。</p>
+<p><strong>③ ほかの火山</strong>：桜島は噴火警戒レベル3（入山規制）、阿蘇山・薩摩硫黄島・諏訪之瀬島・霧島山（新燃岳）はレベル2（火口周辺規制）です。1日に噴火した場合、桜島では9時から12時、21時から24時のどちらも、火口の南東の方向に灰が降る予想です。草津白根山では、9時から12時は東、21時から24時は南東の方向です（一次情報：気象庁）。</p>
+<p><strong>できる備え</strong>：能登半島地震から3年の日です。家族が別々の場所にいる正月に、「揺れた後の連絡の方法」と「集まる場所」を1つずつ決めておくと、費用をかけずに備えが進みます。草津町や嬬恋村の山に出かける人は、立ち入れる範囲を町や村の最新の案内で確かめてください（この段落は本紙の提案）。</p>
+<div class="srcline">出典：<a class="src" href="https://www.jma.go.jp/bosai/quake/data/list.json">気象庁 地震情報の一覧（データ）</a>・<a class="src" href="https://www.data.jma.go.jp/developer/xml/data/20261231070008_0_VFVO51_010000.xml">気象庁 草津白根山の解説情報（31日16時）</a>・<a class="src" href="https://www.data.jma.go.jp/developer/xml/feed/eqvol.xml">気象庁 地震・火山の電文の一覧</a></div>
+<p class="backtop"><a href="#top">↑ 冒頭へ</a></p>
+</section>
+<section id="sec-weather">
+<div class="sec-head"><span class="tick"></span><span class="cat">Weather</span><span class="sec-title">気象・防災　<span class="sub">朝から荒れる所も。3日にかけて警報級の大雪のおそれ</span></span></div>
+<div class="labs"><span class="lab lab-top">最重要</span><span class="lab lab-fact">一次情報（気象庁・JR東日本・NEXCO中日本）</span></div>
+<p><strong>① 強い冬型は3日にかけて続く見込みに</strong>：気象庁の1日4時54分の発表では、低気圧が急に発達しながら日本の東を北へ進み、その動きが遅くなるため、強い冬型の気圧配置が3日にかけて続きます。大荒れや大しけの所があるのは、西日本では1日、北日本から東日本では3日にかけてです。北日本と東日本では、3日にかけて警報級の大雪の所がある見込みです。気象庁は、暴風、猛ふぶきや吹きだまり、大雪による交通の乱れ、高波に警戒するよう呼びかけています。その後もしばらくは、北日本と東日本の日本海側を中心に、警報級の大雪となるおそれがあります（一次情報：気象庁）。前号の時点では、大荒れの期間を「2日にかけて」と伝えていました。</p>
+<p><strong>② 雪の予想</strong>：24時間に降る雪の量は、多い所で次のとおりです。<br>・1日6時から2日6時まで：北陸80センチ、東北70センチ、北海道・東海・近畿60センチ、関東甲信50センチ<br>・2日6時から3日6時まで：北陸100センチ、東北・関東甲信・東海70センチ、北海道50センチ<br>・3日6時から4日6時まで：東北・北陸50センチ、北海道・東海40センチ、関東甲信30センチ<br>その後も雪が続き、積もる量はさらに増える見込みです（一次情報：気象庁）。</p>
+<p><strong>③ 風と波の予想</strong>：1日に予想される最大瞬間風速は、北海道・東北・関東甲信・北陸・東海・近畿・中国・四国・九州南部で35メートル、九州北部で30メートルです。2日は、北海道で40メートル、東北で35メートルに達する予想です。波の高さは、1日は北海道で7メートル、東北・関東甲信・北陸・近畿・中国で6メートル、2日は北海道で8メートル、東北で7メートルです（一次情報：気象庁）。</p>
+<p><strong>④ きょう運転を取りやめる在来線（東北・新潟・長野）</strong>：JR東日本の1日7時15分ごろの案内から、主な区間です。代わりのバスなどは、多くの区間で出ません。<br>・羽越本線：坂町〜酒田は9時ごろから、酒田〜秋田は11時ごろから、すべての列車<br>・五能線：東能代〜五所川原は9時ごろから、すべての列車<br>・常磐線：いわき〜原ノ町は12時ごろから18時ごろまで、原ノ町〜仙台は13時ごろから16時ごろまで（その後も20時ごろまで大幅に減らす）<br>・只見線：会津川口〜小出は12時ごろから、すべての列車<br>・飯山線：戸狩野沢温泉〜十日町は10時ごろから、すべての列車<br>・大糸線の白馬〜南小谷と、米坂線の米沢〜今泉：終日<br>・陸羽東線の古川〜鳴子温泉：12時ごろから、すべての列車／陸羽西線の余目〜酒田：14時ごろから、すべての列車／仙石東北ライン：12時ごろから18時ごろまで<br>・信越本線の柿崎〜柏崎：14時30分ごろから19時ごろまで／越後線の出雲崎〜分水：12時30分ごろから20時30分ごろまで／弥彦線の吉田〜東三条：13時30分ごろから、すべての列車<br>特急「いなほ」と「しらゆき」は多くが運休、快速「リゾートしらかみ」は全列車が運休です（一次情報：JR東日本）。</p>
+<p><strong>⑤ 本数を減らす線区と、2日の予定</strong>：東北本線は12時ごろから18時ごろまで、新白河〜郡山がふだんの6割ほど、白石〜一ノ関が5割ほどです。磐越西線の郡山〜会津若松は12時ごろから最終まで4割ほど、白新線は10時ごろから22時ごろまで5割ほどです。2日は、羽越本線の吹浦〜新屋、五能線の能代〜五所川原、米坂線の米沢〜今泉が終日の運転取りやめ、「リゾートしらかみ」も全列車が運休の予定です（一次情報：JR東日本）。</p>
+<p><strong>⑥ 新幹線</strong>：1日7時15分の時点で、JR東日本の新幹線に運休の案内はありません。ただし、東北・上越・北陸新幹線は、強風のため、1日の日中から2日にかけて遅れや運休の可能性があります。秋田新幹線の盛岡〜秋田は1日の昼ごろから、山形新幹線の福島〜新庄は15時ごろから、2日はどちらも終日、その可能性があります。2日と3日の東京方面は、もともと大変混む見込みです（一次情報：JR東日本）。</p>
+<p><strong>⑦ 高速道路の「予防的通行止め」の可能性</strong>：NEXCO中日本は31日18時の発表で、高速道路の一部の区間について、1日の午後から、大雪による車の立ち往生を防ぐための通行止めを行う可能性があるとして、外出を控えるよう呼びかけています。並行する国道を同時に止める場合もあります。この場合、高速道路の端のインターチェンジから国道に出られず、Uターンになることがあります。1日から3日にかけて、東海と北陸の広い範囲で雪の予測です（一次情報：NEXCO中日本）。</p>
+<p><strong>⑧ 地域ごとの警戒の時間</strong>：各地の気象台の1日朝までの発表から、主な物です。<br>・北海道の日本海側北部：2日未明から朝にかけて、猛ふぶきや吹きだまりに厳重に警戒。気象台は、屋外での行動は非常に危険だとして、外出を控えるよう呼びかけています。北海道の全体では、1日朝から3日にかけて警戒が必要です<br>・秋田県の沿岸、山形県の庄内：1日昼過ぎから2日夜遅くにかけて暴風雪、1日夕方から3日午前中にかけて高波<br>・宮城県の東部：1日昼過ぎから夕方にかけて、雪を伴った暴風<br>・新潟県：佐渡は1日昼過ぎから、下越は夕方から、夜遅くにかけて雪を伴った暴風<br>・富山県：1日夕方から3日にかけて大雪／石川県：1日昼前から3日にかけて高波／福井県：1日昼過ぎから2日夜遅くにかけて高波、2日未明から3日にかけて大雪<br>・長野県の北部山沿いと中野飯山地域：1日昼前から夜遅くと、2日夜のはじめ頃から3日午前中にかけて大雪<br>・群馬県の北部山地：1日昼過ぎから夜遅くと、2日夕方から3日午前中にかけて大雪<br>・岐阜県：1日朝から3日午前中にかけて、山地を中心に大雪<br>・福岡県の沿岸の海、長崎県の海上、熊本県の天草地方の外の海：1日昼前にかけて、雪を伴った暴風。朝のうちから警戒が必要です<br>・山口県の海上と、大分県の沿岸の海・北部の陸上：1日昼過ぎにかけて、雪を伴った暴風。朝のうちから警戒が必要です<br>・北海道の留萌地方：1日夕方から2日夕方にかけて、猛ふぶき、暴風、高波／石狩北部と、後志の北部・西部：1日夜から2日にかけて、猛ふぶき、暴風、高波／檜山地方：暴風雪に警戒<br>・鹿児島県の薩摩・大隅地方の海上：1日昼過ぎにかけて暴風<br>・高波：佐渡は1日昼過ぎから、下越は夕方から、3日にかけて。中越・上越は1日夕方から夜遅くにかけて。島根県は1日昼前から、鳥取県・京都府北部・兵庫県北部・伊豆諸島南部は1日昼過ぎから、夜遅くにかけて（伊豆諸島南部は2日も注意・警戒）。三浦半島の東京湾側は1日昼過ぎから夕方にかけて<br>・新潟県の中越：2日昼過ぎから3日午前中にかけて大雪<br>ここに無い地域にも、警報や注意報が出ていることがあります（一次情報：気象庁）</p>
+<p><strong>できる備え</strong>：九州北部・東海・北陸などは、朝から荒れる所があります。きょう移動する人は、出る前に、行き先と途中の地域の警報と運行の情報を確かめてください。急がない用事は、4日より後にずらすことも考えてください。車には、毛布、飲み物、スコップ、携帯の充電の手段を積み、燃料は半分を切る前に入れましょう。雪で動けなくなったら、排気の口の周りの雪をどかし、できるだけエンジンを止めてください。海の近くの初詣は、波の予報を見てから。屋根の雪下ろしは一人でしないでください（この段落は本紙の提案）。</p>
+<div class="srcline">出典：<a class="src" href="https://www.data.jma.go.jp/developer/xml/data/20261231195423_0_VPZJ51_010000.xml">気象庁 全般の気象解説情報（1日4時54分）</a>・<a class="src" href="https://www.data.jma.go.jp/developer/xml/feed/extra.xml">気象庁 気象の電文の一覧</a>・<a class="src" href="https://traininfo.jreast.co.jp/train_info/tohoku.aspx">JR東日本 東北エリアの運行情報</a>・<a class="src" href="https://traininfo.jreast.co.jp/train_info/shinetsu.aspx">JR東日本 信越エリアの運行情報</a>・<a class="src" href="https://traininfo.jreast.co.jp/train_info/shinkansen.aspx">JR東日本 新幹線の運行情報</a>・<a class="src" href="https://www.c-nexco.co.jp/topics/2645.html">NEXCO中日本 年末年始の雪と予防的通行止め</a></div>
+<p class="backtop"><a href="#top">↑ 冒頭へ</a></p>
+</section>
+<section id="sec-ai">
+<div class="sec-head"><span class="tick"></span><span class="cat">AI &amp; Chips</span><span class="sec-title">AI・半導体　<span class="sub">教室の「同意」、宇宙の計算機、裁判所の書類</span></span></div>
+<div class="labs"><span class="lab lab-imp">重要</span><span class="lab lab-fact">報道（ガーディアン・BBC・アルジャジーラほか）</span></div>
+<p><strong>利益相反の注記</strong>：本紙の調査・執筆には、アンソロピックの AI が関わっています。同社はAIの開発会社で、この節の企業と競争の関係にあります。③・⑨は、同社に関わる話題です。</p>
+<p><strong>① グーグルは子どもの「同意」を減速帯と呼んでいたと、米当局の訴え</strong>：米連邦取引委員会（FTC）は12月16日、グーグルが13歳未満の子どもや学校に、AI「ジェミニ」を保護者などの同意なしに広げたとする訴えを出し、同時に10億ドルでの和解に合意しました。ガーディアンの31日の記事によると、訴えには、社員が同意を、利用者を増やす時の「減速帯」と表現していたとあります。FTCによると、子どもの口座でAIを初めから切った状態に改めると、2026年5月の時点で99%が切ったままでした。グーグルは、都合のよい発言だけを抜き出したものだとして、FTCの描き方に同意していません。学校には、AIを含まない検索も提供すると約束しました（報道：ガーディアン）。</p>
+<p><strong>② 宇宙のデータセンター、米当局が2件目を承認</strong>：米連邦通信委員会（FCC）は31日、新興企業のスタークラウドに、データセンターとして働く人工衛星を最大8万8千基、低い軌道に置くことを認めました。11月のスペースX（最大100万基）に続く2件目です。打ち上げは2028年に始まる見込みです。米国天文学会は、衛星の寿命は推定5年で、完成した後は毎年およそ1万7,600基を捨てて入れ替えることになると警告しています。燃え尽きる時に出る金属の粒が、気候に影響するおそれも指摘されています（報道：アルジャジーラ）。認められた数で、実際に打ち上がった数ではありません。</p>
+<p><strong>③ 米当局、暗号の入れ替えを急ぐよう再び呼びかけ</strong>：米国家安全保障局（NSA）など5つの政府機関は30日、企業に、量子計算機でも解きにくい新しい暗号への切り替えを急ぐよう求めました。電子署名に使う方法を含む3種類が「最も弱く、すぐに手当てすべきだ」としています。12月にアンソロピックが、自社のAIが暗号の土台の数学の問題に弱点を見つけたと公表した後、NSAは切り替えを急ぐよう求めていました。国家経済会議のハセット委員長は31日、危険は初めのころより下がったと述べつつ、新しい暗号への移行を勧めました（報道：CNBC）。</p>
+<p><strong>④ インドの裁判所、4つに1つの割合でAIの道具を使う</strong>：未処理の事件が5千万件を超えるインドで、AIが証言の書き起こしや書類の整理を手伝っています。「アダラトAI」の仕組みは12の州、約6,500の法廷に入り、国の裁判所の25%を超えると同社は説明しています。扱う事件の数が33%増えたという数字も、同社の説明です。専門家は、個人の情報の扱いと、業者を選ぶ過程が見えにくいと指摘します。過去には、AIが作った実在しない判例を、裁判所が判決に使った例もありました。同社は、いまの段階では判決の判断にAIを使わせないとしています（報道：BBC）。</p>
+<p><strong>⑤ 「AIが書いた小説」を探す市民と、間違われるこわさ</strong>：文学の世界で、AIで書かれた作品を探し出す動きが広がっています。ある匿名の研究者は、177の雑誌で、AIの助けを借りた423の作品を見つけたとしています。判定の道具の会社は、人の文章をAIと間違えるのは約1万件に1件だと主張しますが、正しさと偏りを心配する声もあります。オーストラリアの文芸誌は、作者が調査に応じなかったためとして2つの作品を取り下げ、AIが使われたかどうかは証明も否定もできないと説明しました。作者は、AIの使用を否定しています（報道：アルジャジーラ）。本紙は、疑われた人や作品の名前は書きません。</p>
+<p><strong>⑥ アフリカの人型ロボット、「買う側」から「作る側」へ行けるか</strong>：ケニア、ウガンダ、ルワンダの大学が、人型ロボットを授業や研究に使い始めています。ウガンダでは、学生と教員が自分たちで組み立てた例もあります。一方で、機械の部品の多くは輸入です。ウォロフ語やリンガラ語などを正しく話させるためのデータも足りません。ロボットが集めた情報をだれが持つのかも、課題です（報道：ドイチェ・ヴェレ・スペイン語）。</p>
+<p><strong>⑦ 中国、反スパイ法の細かい規則にAIと無人機を明記</strong>：中国政府は、反スパイ法の実施のための条例を公布し、AIや無人機を使って国の安全を脅かす行為なども、対象になることを明記しました（要約まで確認：NHK）。中国に出張や旅行をする人は、地図・測量・撮影の道具の扱いを、外務省の最新の案内で確かめてください（最後の一文は本紙の提案）。</p>
+<p><strong>⑧ 「自分に似ている」、大ヒットのゲームを俳優が提訴</strong>：ゲーム「グランド・セフト・オートVI」に出演した俳優が、登場人物の1人の姿が自分に大きく似ているとして、制作会社などを訴えました。体の動きを読み取る収録に加わったと主張しています。会社側は、俳優の姿は使っていないと否定しています。その役を演じたとされる別の俳優も、自分こそ本人だと投稿しました（報道：BBC）。AIの話ではありませんが、体の動きや顔のデータを渡す契約の書き方は、これからの働く人に共通の問題です（最後の一文は本紙の見方）。</p>
+<p><strong>⑨ AIに関わる株、年の最後の日も売られた</strong>：31日の米国株で、アンソロピックの株は6%を超えて下がり、AIの計算の設備を貸すコアウィーブは4%、発電の設備のブルームエナジーは3%下がりました。クラウドの監視のデータドッグは、侵入を受けたとの報道で4%安でした（報道：CNBC・取引の途中の値）。</p>
+<p><strong>⑩ AI用の半導体の輸出を縛る法律、1日に成立の見通し</strong>：先端の半導体の輸出に、位置を確かめる仕組みなどを義務づける法律です。トランプ大統領は、署名も拒否もしない考えを示し、AP通信は1月1日に署名なしで法律になると伝えていました（報道：グローバル・ニュース・29日更新）。1月1日になってから成立を確かめて伝えた記事は、本紙の確認の時点で見つけられていません。</p>
+<p><strong>できる備え</strong>：子どもの学習用の端末や口座は、冬休みのうちに「AIの機能が初めから入っていないか」を、親子で設定の画面を開いて確かめておきましょう。文章をAIの判定の道具だけで疑うのは避け、下書きやメモを見せてもらう方が確かです（この段落は本紙の提案）。</p>
+<div class="srcline">出典：<a class="src" href="https://www.theguardian.com/technology/2026/dec/31/google-ai-schools-consent">ガーディアン グーグルと学校</a>・<a class="src" href="https://www.aljazeera.com/economy/2026/12/31/fcc-approves-second-us-data-centre-project-in-space">アルジャジーラ 宇宙のデータセンター</a>・<a class="src" href="https://www.cnbc.com/2026/12/31/-us-ai-post-quantum-cryptography-upgrade-guidance.html">CNBC 新しい暗号</a>・<a class="src" href="https://www.bbc.co.uk/news/articles/cj93rx4wy4dro">BBC インドの裁判所</a>・<a class="src" href="https://www.aljazeera.com/economy/2026/12/31/upheaval-in-literary-world-as-online-sleuths-hunt-for-ai-generated-works">アルジャジーラ 文学とAI</a>・<a class="src" href="https://www.dw.com/es/a-80324201">ドイチェ・ヴェレ アフリカの人型ロボット（スペイン語）</a>・<a class="src" href="https://news.web.nhk/newsweb/na/nd-20261231de99683">NHK 反スパイ法の条例</a>・<a class="src" href="https://www.bbc.co.uk/news/articles/cj3vv9nvnk5go">BBC ゲームの俳優の提訴</a>・<a class="src" href="https://www.cnbc.com/2026/12/30/stock-market-today-live-updates.html">CNBC 米国株の実況</a>・<a class="src" href="https://globalnews.ca/news/12207730/us-chips-export-control-law-trump/">グローバル・ニュース（AP通信） 半導体の法律</a></div>
+<p class="backtop"><a href="#top">↑ 冒頭へ</a></p>
+</section>
+<section id="sec-mobility">
+<div class="sec-head"><span class="tick"></span><span class="cat">Mobility &amp; Science</span><span class="sec-title">自動車・次世代技術・科学　<span class="sub">締め出される車、飛び始める乗り物、9時間半の虹</span></span></div>
+<div class="labs"><span class="lab lab-imp">重要</span><span class="lab lab-fact">報道（BBC・CNBC・フォーカス台湾ほか）</span></div>
+<p><strong>① 米国、中国の車を少なくとも2042年まで締め出す法律</strong>：トランプ大統領は30日、「コネクテッドカー安全保障法」に署名しました。中国・ロシア・イラン・北朝鮮に関わる車と、一部の部品・ソフトの輸入・製造・販売を、米国で少なくとも2042年まで禁じます。主な標的は中国です（報道：BBC、ガーディアン）。時事通信は、シカゴ連邦準備銀行の数字として、2025年に中国で造られた車が米国の新車の販売に占めた割合は0.5%だったと伝えています。多く売られている物を止めたのではなく、広がる前に止めた形です（最後の一文は本紙の見方）。中国の外務省は強く反発しましたが、具体的な対抗の中身は示していません。大型のトラックとバスの扱いは、報道によって書き方が食い違うため、本紙は時期を書きません。</p>
+<p><strong>② 操縦士のいない「空飛ぶ乗り物」、スリランカで観光に</strong>：スリランカの航空当局は12月30日、中国のイーハン（EHang）の機体を使う運航に、必要な証明を出しました。中国の外で出たのは初めてと伝えられています。6月末までに約6機で、世界遺産のシギリヤの周りの遊覧に使う計画です。人が乗っても、操縦士は乗りません。中国でも、観光の客を乗せる商業の運航はまだ始まっていません（報道：CNBC）。証明が出たことと、実際に飛び始めることは別の段階です。</p>
+<p><strong>③ ドイツの電気自動車、運輸相が「年80万台を超えた」</strong>：ドイツの電気自動車の新車登録は、1月から11月で79万7,619台でした（連邦自動車局）。運輸相は、2026年の全体では80万台を超えて過去最多となり、新車の4分の1を上回ったと述べました。年の公式の確定値は、まだ公表されていません（報道：ドイチェ・ヴェレのロシア語版）。</p>
+<p><strong>④ 正月の夜だけ走る「品川行き」の最終の新幹線</strong>：JR東海は1月2日から4日、新大阪を21時45分に出る品川行きの新幹線を走らせる予定です。東京行きの最終は21時30分発です。3日には、21時54分発の新横浜行きもあります。東京駅まで行かないことで、出発の時刻を遅くする工夫です（報道：読売新聞）。荒天で予定が変わることがあるため、乗る前に公式の運行の情報を確かめてください。</p>
+<p><strong>⑤ 補足：機内の電池は「何の電池か」で上限が違う</strong>：前号で、1月1日からモバイルバッテリーの上限が1個100ワット時に下がる航空会社が増えると伝えました。カメラやパソコンの予備の電池は、この引き下げの対象ではありません。一方で全日空は、100ワット時以下の予備の電池を持ち込める数を、1人20個から18個に減らします（報道：Aviation Wire）。撮影の機材を多く持つ人は、会社ごとの決まりを確かめてください。</p>
+<p><strong>⑥ 台湾で造られた無人の潜水機が、深さ1,000メートルを超えた</strong>：台湾の国家実験研究院の台湾海洋科技研究センターは31日、無人の潜水機「Explorer-2000」が12月24日に、小琉球の南西の海で深さ1,059メートルに達したと発表しました。台湾で造られた機体が1,000メートルを超えたのは初めてです。設計では2,000メートルまで潜れます（報道：フォーカス台湾）。</p>
+<p><strong>⑦ 「アルテミスIII」のロケット、燃料を入れる試験は1月6日以降</strong>：米航空宇宙局（NASA）は、アルテミスIIIのロケットのうち、中心の部分と両側の補助ロケットだけを使い、燃料を入れて秒読みを進める試験を1月6日以降に行う予定です。点火はせず、発射の30秒前で止めます。設計を改めた燃料のつなぎ目の漏れが、許される範囲に収まるかも測ります。アルテミスIIIは、地球を回る軌道で、月着陸船の試験機と近づいて結合する手順を試す飛行です（一次情報：NASA）。</p>
+<p><strong>⑧ 新年の抱負、1年後に「おおむね続けた」は約6割</strong>：スウェーデンのストックホルム大学などの研究が、科学誌「プロス・ワン」に載りました。554人が最初の調査に答え、1年後の調査に答えたのは453人でした。そのうち59.4%が、抱負をおおむね続けたと答えています。1月末は81%、4月は67%で、だんだん減りました。「何かを始める」目標は61%、「何かをやめる」目標は56%でした。目標を細かく決める、支える人を頼むなどの方法も比べましたが、研究者は、全体としてはっきりした利点は出なかったとしています（報道：サイエンスデイリー）。途中で答えなくなった人は数に入らないため、「抱負を立てた人の6割が成功する」とは読めません。</p>
+<p><strong>⑨ 台北の山に、9時間32分の虹</strong>：台北の陽明山で12月12日、虹が7時6分から16時38分まで見えました。途中で途切れた時間もあります。中国文化大学が30日に発表しました。ギネス世界記録は、同じ場所で2017年11月30日に観測された8時間58分です。2022年にも9時間34分の観測がありましたが、写真が足りず、申請しませんでした（報道：フォーカス台湾）。</p>
+<p><strong>⑩ 火星に生き物がいるなら、どこにいるか</strong>：火星の生き物が今も生きられるとしたら、どんな形かを考えた論文が、科学誌「PNASネクサス」に載りました。有望な場所として、塩の堆積、溶岩の洞窟、深い地下などを挙げています。塩の殻のすぐ下に住む場合、活動できる時間は、ある着陸地の推定で火星の1年に100時間に満たないといいます（報道：サイエンスデイリー）。見つかったという発表ではなく、探す場所を絞るための見方です。</p>
+<p><strong>⑪ アリを操る菌、死骸は少なくとも10か月残った</strong>：ボルネオの森で、寄生した虫の行動を変える菌を調べた研究が、科学誌「ピアJ」に載りました。感染した生き物の6割超がアリで、寄生されたアリの死骸は、少なくとも10か月残ることがありました（報道：サイエンスデイリー）。</p>
+<p><strong>⑫ 「牛のように食べる鳥」ツメバケイ</strong>：南米のアマゾンにすむツメバケイは、葉を食べ、牛のように体の中で発酵させて消化します。ひなの翼には小さな爪があり、敵が来ると水に飛び込み、爪で木に登って戻ります。6,000万年より前から続く系統で、どの鳥に近いかは今も分かっていません（報道：BBCのスペイン語版の読み物）。</p>
+<div class="srcline">出典：<a class="src" href="https://www.bbc.co.uk/news/articles/cr622xg3x9z9o">BBC（中国の車）</a>・<a class="src" href="https://www.theguardian.com/world/2026/dec/31/us-bans-chinese-car-sales-until-at-least-2042-trump-signs-bill">ガーディアン（中国の車）</a>・<a class="src" href="https://www.jiji.com/jc/article?k=2026123100332&amp;g=int">時事通信（中国の車）</a>・<a class="src" href="https://www.dw.com/de/x/a-80324700">ドイチェ・ヴェレ（中国の反発・ドイツ語）</a>・<a class="src" href="https://www.cnbc.com/2026/12/31/sri-lanka-tourism-air-taxis-ehang-china.html">CNBC（スリランカ）</a>・<a class="src" href="https://www.dw.com/ru/x/a-80324772">ドイチェ・ヴェレ（ドイツの電気自動車・ロシア語）</a>・<a class="src" href="https://www.yomiuri.co.jp/national/20261230-GYT1T00336/">読売新聞（品川行き）</a>・<a class="src" href="https://www.aviationwire.jp/archives/357642">Aviation Wire（機内の電池）</a>・<a class="src" href="https://focustaiwan.tw/sci-tech/202612310013">フォーカス台湾（潜水機）</a>・<a class="src" href="https://www.nasa.gov/missions/artemis/nasas-artemis-iii-short-stack-tanking-test-countdown-explained/">NASA（アルテミスIII）</a>・<a class="src" href="https://www.sciencedaily.com/releases/2026/12/261230080910.htm">サイエンスデイリー（抱負）</a>・<a class="src" href="https://focustaiwan.tw/culture/202612310012">フォーカス台湾（虹）</a>・<a class="src" href="https://www.sciencedaily.com/releases/2026/12/261230080907.htm">サイエンスデイリー（火星）</a>・<a class="src" href="https://www.sciencedaily.com/releases/2026/12/261229020627.htm">サイエンスデイリー（アリの菌）</a>・<a class="src" href="https://www.bbc.com/mundo/articles/cv988dnlr1ywo">BBC（ツメバケイ・スペイン語）</a></div>
+<p class="backtop"><a href="#top">↑ 冒頭へ</a></p>
+</section>
+<section id="sec-infra">
+<div class="sec-head"><span class="tick"></span><span class="cat">Infrastructure</span><span class="sec-title">社会インフラ・サイバー　<span class="sub">「消し忘れ」が警報になった夜、位置を失う海</span></span></div>
+<div class="labs"><span class="lab lab-imp">重要</span><span class="lab lab-fact">報道（中日新聞・BBCほか）</span></div>
+<p><strong>① カーナビに誤って「ミサイル落下情報」、試験の予約の消し忘れ</strong>：愛知県警は31日、同日3時ごろから5分間、県内を走る車のカーナビに、誤って「ミサイル落下情報あり」と表示したと発表しました。道路の情報を車に送る仕組み「VICS」を通じたものです。試験の配信の予約を、保守の業者が解除し忘れていました。県警は、ほかに同じような予約がないかも確かめるとしています（報道：中日新聞）。本物の警報を信じてもらうには、試験の後始末までが仕組みの一部です（最後の一文は本紙の見方）。</p>
+<p><strong>② フランスの首相「前例のない波」、議会のサイトが改ざん</strong>：フランスの国民議会（下院）と、議会選挙の情報のサイトが攻撃を受け、30日に見られなくなりました。ルコルニュ首相は、AIで攻撃が「工業のように」大量に行えるようになったとし、「前例のないサイバー攻撃の波」と述べました。情報が盗まれたかは、記事の時点で分かっていません（報道：ドイチェ・ヴェレ）。イタリアの政府によると、10月から12月に被害が確かめられた件数は1,422件で、前の年の同じ時期の137件の10倍を超えました（報道：聯合ニュースの韓国語版が伝えたロイター通信など）。</p>
+<p><strong>③ 豪スーパーのウールワース、攻撃で失った売り上げは約10億豪ドル</strong>：同社は31日、2回のサイバー攻撃で、12月8日から30日の間に約10億豪ドルの売り上げを失ったと発表しました。国内の食品が約8億6,000万豪ドルを占めます。クリスマスの前の週に影響が最も大きく、いまは少し和らいだといいます。同社は12月に、最大1,400万人の客の情報が漏れたことも公表しています（報道：ガーディアン）。売り上げの減少で、利益の損失の額ではありません。</p>
+<p><strong>④ 暗号資産の盗難、2026年は過去最大</strong>：集計会社のデファイラマによると、2026年の暗号資産のハッキングによる損失は、31日の時点で90億6,000万ドルでした。2025年の27億2,000万ドルの3倍を超えます。個人の財布への攻撃も数えるチェイナリシスの推計では、12月初めまでで100億ドルを超えました。全体の65〜70%は、10月下旬に取引所のバイナンスから盗まれた約63億ドルです。米連邦捜査局（FBI）は北朝鮮によるものとしていますが、北朝鮮は関わりを否定しています（報道：CNBC）。</p>
+<p><strong>⑤ 化学兵器を調べる船が、海の上で位置を失う</strong>：バルト海の底に沈む化学兵器を調べる研究者が、GPSの妨害に悩まされました。ポーランドのグディニャ海事大学と警備会社の分析では、最もひどかった2025年6月末から7月には、調べた調査船が海にいた時間の16%を超えて、位置がきちんと取れませんでした。ロシアの側だけでなく、北大西洋条約機構（NATO）の側も妨害を使っていると、記事は書いています（報道：ガーディアン）。船の位置が分からなければ、沈んだ物の地図も作れません。</p>
+<p><strong>⑥ 現金を減らす首都と、現金を備える国</strong>：パキスタン政府は、首都イスラマバードのすべての店に、12月31日までに電子決済を受け入れるよう求めてきました。記事の時点で応じたのは約3万3,000店で、全体の40%です。担当の大臣は「現金が完全になくなるわけではない」と話しています。同じ時期に、2つの大手の電子の財布が使えなくなりました。1社は攻撃のうわさを否定し、予防の保守だと説明しています。英国などは、決済やATMが止まる場合に備えて、現金を手元に置くよう勧めています（報道：BBC）。</p>
+<p><strong>⑦ カナダ、「少しの現金を」の呼びかけの後に引き出しが急増</strong>：BBCの12月24日の記事によると、カナダの政府が、サイバー攻撃でネットの銀行が使えない場合に備え、少しの現金を手元に置くよう勧めた後、現金を引き出す人が増えました。中央銀行も、いつもの年末より需要が大きいと認めています。ATMの会社の社長は、5・10・20ドルの札が先に足りなくなっていると説明しました。預金を保護する公社は、攻撃による損は保険の対象外だと説明して心配を広げ、後で「混乱を招いた」と謝りました。銀行が破綻した場合の預金の保護は変わりません（報道：BBC）。</p>
+<p><strong>⑧ 高市首相をかたる偽のメッセージ、外国の首脳に</strong>：高市首相は31日、自分の名前をかたった偽のメッセージが外国の首脳や政府の機関に送られていたと、Xに日本語と英語で投稿しました。真偽の分からない連絡を受けたら、日本政府を通じて確かめるよう求めています。メッセージの中身は明らかにしていません（報道：朝日新聞）。</p>
+<p><strong>できる備え</strong>：支払いの方法を2つ以上持ち、少しの現金も手元に置く。カーナビや携帯に警報が出たら、まず身を守り、次に別の手段（テレビ・ラジオ・自治体の知らせ）で確かめる（この段落は本紙の提案）。</p>
+<div class="srcline">出典：<a class="src" href="https://www.chunichi.co.jp/article/1360495">中日新聞（カーナビの誤表示）</a>・<a class="src" href="https://www.dw.com/en/france-under-unprecedented-wave-of-ai-powered-cyberattacks-pm/a-80323519">ドイチェ・ヴェレ（フランス）</a>・<a class="src" href="https://www.yna.co.kr/view/AKR20261231151200109">聯合ニュース（イタリア・韓国語）</a>・<a class="src" href="https://www.theguardian.com/technology/2026/dec/31/woolworths-announces-1bn-in-lost-sales-from-cyber-attacks">ガーディアン（ウールワース）</a>・<a class="src" href="https://www.cnbc.com/2026/12/31/crypto-hack-losses-2026.html">CNBC（暗号資産の盗難）</a>・<a class="src" href="https://www.theguardian.com/environment/2026/dec/31/russia-scientists-baltic-sea-chemical-munitions-gps-interference">ガーディアン（バルト海）</a>・<a class="src" href="https://www.bbc.co.uk/news/articles/ck8ddgprq20mo">BBC（パキスタン）</a>・<a class="src" href="https://www.bbc.co.uk/news/articles/cm5yyxqy7nrwo">BBC（カナダの現金）</a>・<a class="src" href="https://www.asahi.com/articles/ASVD03JQNVD0ULFA00GM.html">朝日新聞（偽のメッセージ）</a></div>
+<p class="backtop"><a href="#top">↑ 冒頭へ</a></p>
+</section>
+<section id="sec-world">
+<div class="sec-head"><span class="tick"></span><span class="cat">World</span><span class="sec-title">世界　<span class="sub">「まだ決めていない」攻撃と、おおむね守られる停戦</span></span></div>
+<div class="labs"><span class="lab lab-top">最重要</span><span class="lab lab-fact">報道（BBC・ガーディアン・アルジャジーラほか）</span></div>
+<p><strong>① トランプ大統領、イランへの攻撃の再開は「まだ決めていない」</strong>：ニューヨーク・タイムズとアクシオスは、トランプ大統領が30日、フロリダ州の邸宅で安全保障の担当者とイランへの攻撃の再開を話し合ったと伝えました。米国の当局者は、イランを交渉の席に戻すことが目的だとしています（報道：ドイチェ・ヴェレ）。大統領はアクシオスに「決めていない」と話しました。アクシオスは、2月の開戦の前日にも同じ発言があったとして、慎重に受け止めるよう書いています（報道：インタファクス・ロシア語）。イランのアラグチ外相は31日、開戦の日の2月28日に攻撃を受けた南部ミナブの女子の小学校で演説し、軍は新しい攻撃に立ち向かう準備ができていると述べました。米国の下院では、軍事行動を制限する議案が、早ければ1月5日に採決される可能性があります。対象の国は、記事に書かれていません（報道：ドイチェ・ヴェレ）。前号では、キューバへの攻撃を制限する決議案の採決の可能性をお伝えしました。</p>
+<p><strong>② 船への攻撃は12月が最悪、機雷の発表も続く</strong>：ホルムズ海峡と中東での船への攻撃は、12月が2月の開戦から最悪の月になりました。CNBCは、イランが油槽船への攻撃を強めていると伝えています（報道：CNBC）。イランの革命防衛隊は31日、海峡の周辺で油槽船4隻が機雷に触れて燃えたと発表しました。密輸の船だったと主張しています。イラン側だけの発表です（報道：インタファクス・ロシア語）。G1は、イランの軍の発表として、2晩で13隻と伝えており、数に差があります。専門家には、実際はイランが無人機やミサイルで船を攻撃しているとの見方もあります（報道：G1・ポルトガル語）。サウジアラビア主導の連合軍は同じ日、フーシ派が紅海の南部に漂う機雷を流しており、これまでに26個を取り除いたと発表しました。海の警備会社の専門家は、主な航路に機雷がまかれた可能性は低いとみています（報道：CNBC）。</p>
+<p><strong>③ ウクライナの停戦、おおむね守られるも双方が違反を主張</strong>：48時間の停戦は、日本時間の2日6時1分までの予定です。ウクライナ軍は、31日はミサイルや誘導爆弾の攻撃、大規模な無人機の攻撃がなかったとしました（報道：BBC）。一方、現地の21時までにロシア側の違反が3,940回あり、民間人3人が亡くなって11人がけがをしたとも発表しています。現地の22時までの前線の戦闘は96回でした（報道：ウクルインフォルム）。ハルキウの市長は、ロシアの無人機の攻撃で子ども1人が亡くなったと述べました（報道：BBC・ガーディアン）。ロシア側も数百件の違反があったと主張しつつ、撃ち合いは全体に減ったとしています。数字は、それぞれの側の発表です。</p>
+<p><strong>④ 捕虜は31日も350人ずつ、一連の交換が完了</strong>：30日と31日で双方700人ずつが帰り、12月からの一連の交換で3,400人を超える人が戻りました。次は1月7日ごろに、500人ずつの交換が予定されています（ウクライナの与党の幹部の話。報道：ガーディアン）。停戦の前の30日に、ウクライナの無人機の攻撃を受けたロシアのリゴフの死者は、21人（ガーディアン）、23人（BBC）と、報道の時刻によって差があります。どちらも州の知事の発表です。</p>
+<p><strong>⑤ インド側カシミールの村を雪崩が襲う、死者は少なくとも31人</strong>：インドが統治するカシミールの、グレーズ渓谷の村が大きな雪崩にのまれました。BBCは、少なくとも31人が亡くなり、25人の行方が分からないと伝えました。地域の首相は、死者が60人ほどに達するおそれがあると述べています。一方、アルジャジーラは31日夜の記事で、連邦政府の閣僚が確認した数として、死者を少なくとも65人と伝えています。ニュージーランド放送（RNZ）も65人としています（RNZは見出しまで確認）。発表した人によって、数が違います。雪でヘリコプターが降りられず、救助は難しくなっています。亡くなった方々に、お悔やみを申し上げます。</p>
+<p><strong>⑥ パキスタン、2つの州の戦闘で兵士23人が死亡</strong>：パキスタン軍は31日、南西部と北西部の戦闘で兵士23人と戦闘員45人が死亡したと発表しました。このうち18人は、アフガニスタンとの国境に近い警備の拠点が、戦闘員の、武器を付けた無人機に襲われて亡くなりました。民間の研究所によると、2026年は10年余りで最も死者の多い年でした（報道：アルジャジーラ）。</p>
+<p><strong>⑦ キューバに取り残された米国人、帰国を手配</strong>：米軍の攻撃で民間の便が乱れ、キューバにいる米国人が帰れなくなっています。人数は5千〜1万2千人との推計がありますが、確かな数字はありません。トランプ大統領は「出国させるために動いている」と述べました。キューバは米国との国交を正式に断ち、米国の外交官に退去の期限を示すとしています（報道：ガーディアン）。大統領は、キューバがフロリダ州の自分の邸宅を狙う可能性があるとの、イスラエルの情報の説明を受けたとも述べました。イスラエルの元首相は、そうした情報は知らないとしています（報道：BBC。要約まで確認）。</p>
+<p><strong>⑧ イスラエルの国防相、ハマスの武装解除は「4月15日まで」</strong>：イスラエルのリーベルマン国防相は31日、期限を過ぎれば「あらゆる措置を講じる権利がある」と述べ、軍事行動を広げる可能性を示しました。ハマスは、先にイスラエル軍がガザから引き揚げるよう求めています（報道：時事通信）。</p>
+<p><strong>⑨ スーダン、取材中の撮影者が無人機の攻撃で死亡</strong>：スーダン東部のゲダレフで、ホテルが無人機に攻撃され、アルジャジーラの撮影者が亡くなりました。現地の医師の団体は、撮影者を含む民間人3人が亡くなり、18人がけがをしたとしています。スーダン軍の関係者は、準軍事組織RSFによるものだとしています。RSFは、この主張にコメントしていません（報道：BBC）。亡くなった方々に、お悔やみを申し上げます。</p>
+<p><strong>⑩ ニジェールの退去の期限が過ぎる、約2万7千人がナイジェリアへ</strong>：ニジェールの軍事政権がアラブ系のマハミドの人たちに出した、国を出るよう求める期限は31日でした。ナイジェリアへ約2万7千人、チャドへ約1万人が逃れています。前号の約2万1千人から増えました。共同体は、武装組織との関わりを否定しています（報道：ガーディアン）。</p>
+<p><strong>⑪ コロンビア、無人機の攻撃で2日に5人の兵士が死亡</strong>：30日に3人、31日に2人の兵士が、無人機による攻撃で亡くなりました。当局は、別々の武装組織によるものとみています。大統領は攻勢を強めるよう命じました。民間の研究機関によると、2026年の無人機の攻撃は400件を超えます（報道：アルジャジーラ）。</p>
+<p><strong>⑫ トルコで観光のバスが転落、23人死亡</strong>：ジョージアへ年始の旅行に向かっていたバスが、凍った道から約50メートル下に落ちました。乗客45人と乗員3人のうち、23人が亡くなり、25人がけがをしました（報道：BBC）。亡くなった方々に、お悔やみを申し上げます。</p>
+<p><strong>⑬ インドネシア、ジャワ島の南でマグニチュード6.0の地震</strong>：震源の深さは67キロです。役所の建物などに被害が出ましたが、記事の時点で人の被害の報告はありません（報道：ドイチェ・ヴェレ・スペイン語）。</p>
+<p><strong>⑭ カリフォルニアの嵐、ローズパレードが天気で初めて延期</strong>：1日に予定されていたパサデナの「ローズパレード」が延期されました。天候を理由にした延期は、137年の歴史で初めてです（報道：BBC）。主催者は、2日の開催を目標としています。米国の気象当局は、カリフォルニア州南部の嵐を「極端でまれ」とし、鉄砲水や土砂の流れ、竜巻への警戒を呼びかけました。ロサンゼルス郡では、避難の警告の対象の区域に80万棟を超える建物があります（報道：ガーディアン）。</p>
+<p><strong>⑮ ブラジル南部、低気圧で2人死亡、120万軒が一時停電</strong>：リオグランデ・ド・スル州で、強い風と大雨により2人が亡くなり、16人がけがをしました。停電は最も多い時で120万軒を超え、31日朝も42万軒余りで続いていました（報道：ドイチェ・ヴェレ・ポルトガル語）。州の西の国境に近い地域では、洪水で取り残された牛100頭が救い出されました。約700頭は、まだ取り残されています（報道：G1・ポルトガル語）。</p>
+<p><strong>⑯ エルニーニョ、2027年はさらに食べ物に響くおそれ</strong>：インドは10年余りで最もひどい干ばつで、2026年の雨は平年より12.6%少なくなりました。西部マハラシュトラ州では、50人を超える農家が、作物が枯れたと訴え、借金の免除などの支援を求める手紙を州の首相に送りました。国連食糧農業機関（FAO）は、最も悪い影響はこれからで、次の作付けから収穫までの間が厳しいとしています（報道：ガーディアン）。</p>
+<p><strong>⑰ エボラの集計（30日時点）</strong>：コンゴ民主共和国の国立公衆衛生研究所の第230報では、確定した患者は累計1万4,324人、亡くなった人は7,270人、治った人は4,016人です。24時間に患者が65人、死亡が31人加わりました（一次情報：国立公衆衛生研究所）。</p>
+<p><strong>⑱ 海の上の死者と行方不明、2026年は少なくとも4,400人</strong>：国連難民高等弁務官事務所は、海を渡ろうとして亡くなったか行方の分からない難民や移民が、2026年に少なくとも4,400人いたと発表しました。地中海では2,233人で、前の年より15%増えました。一方、1〜9月に地中海と西アフリカの大西洋の経路でヨーロッパに着いた人は、前の年の同じ時期より3分の1近く減りました（報道：アルジャジーラ）。</p>
+<p><strong>⑲ 米大統領、台湾への武器の手続きを早める法律に署名</strong>：トランプ大統領は30日、「PORCUPINE法」に署名しました。台湾への武器の売却などで、議会に知らせてから待つ期間を30日から15日に縮めます（報道：フォーカス台湾）。</p>
+<p><strong>⑳ トルコ「S-400の送り出しは24日に始まった」</strong>：前号で伝えた、ロシア製の防空ミサイルの続報です。トルコは、行き先は明らかにしないとし、米国の戦闘機F-35の計画に戻ることを期待すると表明しました（報道：アルジャジーラ）。</p>
+<p><strong>㉑ エストニア「ロシアが国境から200キロ以内の古い滑走路を直している」</strong>：エストニアの国防相の発言です。国防相は、ロシアに今すぐ侵攻する出来上がった計画はないかもしれないが、そのための条件を整えている、と述べました。以前には、いまのところ直接の軍事の脅威はないとも話していました（報道：ドイチェ・ヴェレ・ロシア語）。</p>
+<p><strong>㉒ 国連は暫定のトップで年明け、米国はユネスコを脱退</strong>：国連では1日、キャサリン・ポラード氏が暫定の事務総長に就任します。任期は2か月です。候補は7人いますが、正式な後任は決まっていません（報道：時事通信）。米国は31日付で、国連教育科学文化機関（ユネスコ）から脱退しました。1984年、2018年に続く3度目です。未払いの分担金は7億5,710万ドルとされます（報道：ドイチェ・ヴェレ・トルコ語）。</p>
+<p><strong>㉓ カナダの車への50%の関税、期限の前日も命令は出ず</strong>：トランプ大統領は、カナダの車・部品・鉄鋼への関税を1月1日から50%にすると予告していました。グローバル・ニュースの31日の記事の時点で、実施の大統領令は出ていません。業界の団体は、実施されないことに慎重な期待を示しています（報道：グローバル・ニュース）。</p>
+<p><strong>㉔ 米国、空港の周りの「互いに見える」装置を義務に</strong>：トランプ大統領は、混み合う空港の周りを飛ぶ民間機と軍用機に、近くの機体の位置を操縦士に示す装置を、2031年12月までに付けるよう求める法律に署名しました。67人が亡くなった、2025年1月のワシントン近くの空中衝突を受けたものです。機密性の高い任務の軍用機は、自分の位置の発信を免除されます（報道：ドイチェ・ヴェレ）。</p>
+<p><strong>㉕ 英国、1日から光熱費が26%上がり、解雇の守りは厚くなる</strong>：イングランド、ウェールズ、スコットランドで、標準的な家庭の電気とガスの年間の額が、440ポンド余り上がって2,166ポンドになります。中東の戦争によるガスの値上がりが理由です。約2,200万世帯が影響を受けます（報道：ガーディアン）。同じ日から、不当な解雇から守られるまでに必要な勤続の期間が、2年から6か月に縮まります。労働組合会議は、約600万人が新たに対象になるとしています（報道：ガーディアン）。</p>
+<p><strong>㉖ 英国の公衆電話、通話が無料に</strong>：通信大手のBTは、約1万台の公衆電話のうち90%で、国内の携帯電話と固定電話あての通話を直ちに無料にし、2027年の初めにはすべてを無料にすると発表しました。携帯電話の電波が弱い地域などで、暮らしを支える手段として残します（報道：ガーディアン）。</p>
+<p><strong>㉗ アルメニア、車のガスが10日で3〜4割高</strong>：車に使う液化石油ガスの値段が、10日間で30〜40%上がりました。ロシアが12月16日から4月30日まで、作り手ではない会社による輸出を禁じたためです。タクシーの運転手への影響が大きくなっています（報道：ドイチェ・ヴェレ・ロシア語）。</p>
+<p><strong>㉘ イングランドの野外で、100年以上ぶりにヤマネコの子</strong>：南西部のサマセット州で、放されたヤマネコがこの夏に子を産んでいました。2025年の終わりから36匹が放されています。鶏が襲われたという声や、飼い猫との交雑を心配する見方もあります（報道：ガーディアン）。</p>
+<p><strong>読むときの注意</strong>：「攻撃を検討」「違反が何千回」「機雷で4隻」という知らせは、どれも、話した人の立場があります。だれが言い、別の側や第三者が確かめたかを見分けると、必要以上に不安にならずに済みます（この段落は本紙の提案）。</p>
+<div class="srcline">出典：<a class="src" href="https://www.dw.com/en/iran-loaded-locked-against-any-renewed-us-strikes-foreign-minister/a-80324554">ドイチェ・ヴェレ イラン</a>・<a class="src" href="https://www.interfax.ru/world/1139996">インタファクス トランプ氏の発言（ロシア語）</a>・<a class="src" href="https://www.cnbc.com/2026/12/31/oil-price-trump-iran-war-2026.html">CNBC 船への攻撃</a>・<a class="src" href="https://www.interfax.ru/world/1139999">インタファクス 油槽船（ロシア語）</a>・<a class="src" href="https://www.cnbc.com/2026/12/31/houthi-mine-red-sea-saudi-arabia-iran-war.html">CNBC 紅海の機雷</a>・<a class="src" href="https://g1.globo.com/mundo/noticia/2026/12/31/ira-diz-que-13-navios-atingiram-minas-nas-ultimas-duas-noites-perto-de-ormuz.ghtml">G1 ホルムズ海峡の船（ポルトガル語）</a>・<a class="src" href="https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo">BBC 停戦と捕虜</a>・<a class="src" href="https://www.ukrinform.net/rubric-ato/4200821-war-update-96-combat-clashes-recorded-despite-ceasefire-most-on-pokrovsk-axis-general-staff.html">ウクルインフォルム 停戦下の戦闘</a>・<a class="src" href="https://www.theguardian.com/world/2026/dec/31/ukraine-new-year-power-outages-threat-attacks-ceasefire-ends">ガーディアン ウクライナの年越し</a>・<a class="src" href="https://www.bbc.co.uk/news/articles/cwlyy8dexke3o">BBC カシミールの雪崩</a>・<a class="src" href="https://www.rnz.co.nz/news/world">RNZ 世界のニュースの一覧（見出し）</a>・<a class="src" href="https://www.aljazeera.com/news/2026/12/31/pakistan-says-23-soldiers-45-fighters-killed-in-two-provinces">アルジャジーラ パキスタン</a>・<a class="src" href="https://www.aljazeera.com/news/2026/12/31/heaviest-snowfall-in-decades-kills-at-least-25-people-in-kashmir">アルジャジーラ カシミールの雪崩</a>・<a class="src" href="https://www.theguardian.com/us-news/2026/dec/31/trump-cuba-americans-stranded">ガーディアン キューバの米国人</a>・<a class="src" href="https://www.bbc.co.uk/news/articles/c6d99l5721g3o">BBC キューバの米国人</a>・<a class="src" href="https://www.jiji.com/jc/article?k=2027010100132&amp;g=int">時事通信 ハマスの武装解除</a>・<a class="src" href="https://www.bbc.co.uk/news/articles/cw0kkx3gdgz4o">BBC スーダン</a>・<a class="src" href="https://www.theguardian.com/world/2026/dec/31/minority-arabs-flee-niger-ahead-of-expulsion-order">ガーディアン ニジェール</a>・<a class="src" href="https://www.aljazeera.com/news/2026/12/31/colombian-president-warns-of-intensified-offensive-after-new-drone-attack">アルジャジーラ コロンビア</a>・<a class="src" href="https://www.bbc.co.uk/news/articles/cxg55q0zp831o">BBC トルコのバス</a>・<a class="src" href="https://www.dw.com/es/x/a-80323759">ドイチェ・ヴェレ ジャワ島の地震（スペイン語）</a>・<a class="src" href="https://www.bbc.co.uk/news/articles/cm2kkvd35dldo">BBC ローズパレード</a>・<a class="src" href="https://www.theguardian.com/us-news/2026/dec/31/southern-california-storm-new-year">ガーディアン カリフォルニアの嵐</a>・<a class="src" href="https://www.dw.com/pt-br/a-80327300">ドイチェ・ヴェレ ブラジル南部（ポルトガル語）</a>・<a class="src" href="https://g1.globo.com/rs/rio-grande-do-sul/noticia/2026/12/31/enchente-fronteira-oeste-rs-resgate-bois-ilhados.ghtml">G1 牛の救出（ポルトガル語）</a>・<a class="src" href="https://www.theguardian.com/environment/2026/dec/31/indian-farmers-el-nino-ruins-crops">ガーディアン エルニーニョとインド</a>・<a class="src" href="https://insp.cd/">コンゴ民主共和国 国立公衆衛生研究所（第230報の集計）</a>・<a class="src" href="https://www.aljazeera.com/news/2026/12/31/at-least-4400-died-or-missing-at-sea-in-2026-un-refugee-agency-says">アルジャジーラ 海の死者</a>・<a class="src" href="https://focustaiwan.tw/politics/202612310005">フォーカス台湾 武器の手続きの法律</a>・<a class="src" href="https://www.aljazeera.com/news/2026/12/31/turkiye-expects-return-to-f-35-programme-after-removal-of-s-400s">アルジャジーラ トルコのS-400</a>・<a class="src" href="https://www.dw.com/ru/x/a-80323520">ドイチェ・ヴェレ エストニア（ロシア語）</a>・<a class="src" href="https://www.jiji.com/jc/article?k=2026123100323&amp;g=int">時事通信 国連の暫定事務総長</a>・<a class="src" href="https://www.dw.com/tr/x/a-80324141">ドイチェ・ヴェレ ユネスコ（トルコ語）</a>・<a class="src" href="https://globalnews.ca/news/12210975/us-tariffs-canada-jan-1/">グローバル・ニュース カナダの関税</a>・<a class="src" href="https://www.dw.com/en/us-trump-signs-aviation-safety-bill-after-deadly-midair-collision/a-80327175">ドイチェ・ヴェレ 航空の安全の法律</a>・<a class="src" href="https://www.theguardian.com/business/2026/dec/31/uk-rise-energy-bills-gas-electricity-price-cap">ガーディアン 英国の光熱費</a>・<a class="src" href="https://www.theguardian.com/law/2026/dec/31/millions-of-workers-to-gain-stronger-unfair-dismissal-rights-from-friday">ガーディアン 不当な解雇</a>・<a class="src" href="https://www.theguardian.com/business/2026/dec/31/bt-to-scrap-charges-at-all-its-uk-phone-boxes">ガーディアン 公衆電話</a>・<a class="src" href="https://www.dw.com/ru/x/a-80323342">ドイチェ・ヴェレ アルメニアのガス（ロシア語）</a>・<a class="src" href="https://www.theguardian.com/environment/2026/dec/31/wildcats-breed-in-english-countryside-for-first-time-in-more-than-a-century">ガーディアン ヤマネコ</a></div>
+<p class="backtop"><a href="#top">↑ 冒頭へ</a></p>
+</section>
+<section id="sec-japan">
+<div class="sec-head"><span class="tick"></span><span class="cat">Japan</span><span class="sec-title">国内の政治・社会　<span class="sub">能登の3年、病院に着く前の出産、18歳の110万人</span></span></div>
+<div class="labs"><span class="lab lab-imp">重要</span><span class="lab lab-fact">一次情報（統計局ほか）</span><span class="lab lab-fact">報道（朝日新聞・NHKほか）</span></div>
+<p><strong>① 能登半島地震から3年</strong>：1月1日で、能登半島地震から3年です。NHKによると、地震の後に体調を崩すなどして亡くなる「災害関連死」と認められる人が今も増え、亡くなった人は770人になりました。地震の活動は少しずつ下がっていますが、気象庁は、活発になった2020年12月より前の状況には戻っていないとして、引き続き注意を呼びかけています（報道：NHK。要約まで確認）。大きな火災のあった石川県輪島市の「輪島朝市」の周りでは、輪島高校の生徒らが考えた明かりが、1月22日までともります。その奥では、2027年の春の開業をめざす仮設の商店街の工事が進んでいます。店が全壊したそば屋の「あさひ」は、2026年5月に2年4か月ぶりに元の場所で営業を再開し、地震の後で初めて、年末に年越しそばを出しました（報道：朝日新聞）。</p>
+<p><strong>② 病院などの外での出産、2024年は651件</strong>：全国の720の消防本部のうち592が答えた調査で、2024年に病院などの施設の外で起き、救急隊が対応した出産が651件ありました。水戸赤十字病院の宮園弥生医師らの調査です。救急隊が着く前が419件、救急車の中が86件でした。生まれた赤ちゃんに蘇生の処置をした例は52件です。お産を扱う施設は、2008年の2,713から2023年は1,858に減りました。1,741の市区町村のうち、1,061には施設がありません（報道：読売新聞）。答えていない消防本部があるため、実際の数はこれより多い可能性があります（最後の一文は本紙の見方）。</p>
+<p><strong>③ 新しく18歳になった人は110万人、未年の人は987万人</strong>：総務省統計局の推計では、2027年1月1日の時点で、新しく成人になった18歳は110万人です。未（ひつじ）年生まれは987万人で、男性が478万人、女性が509万人です。十二支の中では9番目に多く、年ごとでは1967年生まれが最も多くなりました（一次情報：総務省統計局）。</p>
+<p><strong>④ 1月1日から、一人親方のけがも報告の対象に</strong>：労働者と同じ場所で働く個人の事業者や、中小企業の代表者・役員が、仕事が原因で亡くなったり4日以上休んだりした場合、労働基準監督署への報告が必要になりました。個人の事業者は、仕事を注文した側などに知らせ、その相手が署に報告します。原則は電子申請で、難しい場合は当面、書面でもよいとされています。脳・心臓の病気と精神障害は、本人が任意で報告できます（一次情報：鳥取労働局）。これまで見えにくかった事故が数に入るため、件数が増えても、すぐに「危険が増えた」とは読めません（最後の一文は本紙の見方）。</p>
+<p><strong>⑤ 臓器の提供が2年続けて最多、つなぐ人の法人が中部で始動</strong>：脳死や心停止の後の臓器の提供は、2026年は11月末までに前の年の158件を超え、2年続けて過去最多になりました。10月下旬には、提供する人の家族と、移植を受ける人の間をつなぐ、全国で初めての法人「中部日本臓器提供支援協会」が動き始めました（報道：中日新聞。無料で読める範囲）。</p>
+<p><strong>⑥ 帰れなかった人を思う、除夜の鐘</strong>：鹿児島県鹿屋市の国立ハンセン病療養所「星塚敬愛園」で31日、除夜の鐘つきがありました。国の強制隔離で生じた差別のために、ふるさとへ帰れなかった元患者を思う行事です。2026年は、隔離の根拠となった「らい予防法」の廃止から30年、国の隔離の政策を違憲とした判決から25年でした。元入所者の竪山勲さん（78）は「ハンセン病問題はいまだ解決していない」と話しています（報道：朝日新聞）。</p>
+<p><strong>⑦ 出産の費用を公的な保険でまかなう仕組み、2028年2月から</strong>：NHKによると、出産の無償化に向けた新しい仕組みは2028年2月に始まります。出産の基本の単価は55万円とし、すべての妊婦に2万円を給付します（報道：NHK。要約まで確認）。始まるのは1年余り先で、いま妊娠している人の多くには、今の制度が使われます（最後の一文は本紙の見方）。</p>
+<p><strong>⑧ 障害のある人への虐待、2025年度は4,088件で最多</strong>：NHKによると、厚生労働省がまとめた2025年度の障害者への虐待は4,088件で、統計を取り始めてから最も多くなりました（報道：NHK。要約まで確認）。</p>
+<p><strong>⑨ 首相の年頭の所感、「責任ある積極財政元年」</strong>：高市首相は年頭の所感を出し、2027年を「責任ある積極財政元年」と位置づけました（報道：NHK。要約まで確認）。</p>
+<p><strong>⑩ 能登で仮の住まいに暮らす人は約1万3千人、復興住宅の完成は5%</strong>：石川県によると、地震と、その後の豪雨で被災して仮設住宅などに暮らす人は、2026年12月1日の時点で1万2,831人です。最も多かった2024年11月から4割減りました。一方、計画する災害公営住宅の約3,200戸のうち、2026年中に完成したのは154戸（4.8%）で、75.9%は工事が始まっていません。輪島市で入居が始まるのは、多くが2028年4月です（報道：朝日新聞）。</p>
+<p><strong>⑪ 年の瀬の火災と事故</strong>：北海道岩内町の新聞販売店を兼ねた住宅の火災で亡くなった5人のうち、3人の死因は一酸化炭素中毒だったと、警察が31日に発表しました。残る2人の死因は特定できませんでした（報道：時事通信）。1日未明には長野市の住宅で火災があり、2人が遺体で見つかりました（報道：NHK。要約まで確認）。東京都足立区の環七通りでは31日、ガソリンスタンドに入る順番を待つ車列に軽ワゴンが追突し、原付きバイクの男性（79）が亡くなり、30代の男性も大けがをしました（報道：朝日新聞）。亡くなった方々に、お悔やみを申し上げます。</p>
+<p><strong>⑫ もちは小さく切って、のどに詰まらせない</strong>：正月は、もちをのどに詰まらせる窒息の事故が相次ぎ、高齢の人が亡くなる事故も後を絶ちません。消費者庁は、食べる時は小さく切るなど、注意するよう呼びかけています（報道：NHK。要約まで確認）。</p>
+<p><strong>できる備え</strong>：もちを食べる時は、周りの人も目を離さないようにしましょう。寝る前に、暖房の近くに洗濯物や布団がないか、住宅用の火災警報器が鳴るかを確かめましょう。給油の列が車道に伸びていたら、並ばずに別の店か別の時間に（この段落は本紙の提案）。</p>
+<div class="srcline">出典：<a class="src" href="https://www.asahi.com/articles/ASVDY04CXVDYPQIP00GM.html">朝日新聞（能登の仮の住まい）</a>・<a class="src" href="https://www.jiji.com/jc/article?k=2026123100345&amp;g=soc">時事通信（岩内町の火災）</a>・<a class="src" href="https://news.web.nhk/newsweb/na/nd-20270101de99825">NHK（長野市の火災）</a>・<a class="src" href="https://www.asahi.com/articles/ASVD0532FVD0UEFT00LM.html">朝日新聞（足立区の事故）</a>・<a class="src" href="https://news.web.nhk/newsweb/na/nd-20261231de99720">NHK（能登・亡くなった人）</a>・<a class="src" href="https://news.web.nhk/newsweb/na/nd-20270101de99827">NHK（能登・地震の活動）</a>・<a class="src" href="https://www.asahi.com/articles/ASVD01S36VD0PJLB00CM.html">朝日新聞（能登の3年）</a>・<a class="src" href="https://www.yomiuri.co.jp/medical/20261227-GYT1T00271/">読売新聞（施設の外の出産）</a>・<a class="src" href="https://www.stat.go.jp/data/jinsui/topics/topi1500.html">総務省統計局（未年と新成人）</a>・<a class="src" href="https://jsite.mhlw.go.jp/tottori-roudoukyoku/newpage_02937.html">鳥取労働局（個人事業者の報告）</a>・<a class="src" href="https://www.chunichi.co.jp/article/1360232">中日新聞（臓器の提供）</a>・<a class="src" href="https://www.asahi.com/articles/ASVD031XDVD0TLTB00JM.html">朝日新聞（除夜の鐘）</a>・<a class="src" href="https://news.web.nhk/newsweb/na/nd-20261231de99619">NHK（出産の仕組み）</a>・<a class="src" href="https://news.web.nhk/newsweb/na/nd-20261230de99548">NHK（障害者への虐待）</a>・<a class="src" href="https://news.web.nhk/newsweb/na/nd-20261231de99731">NHK（年頭の所感）</a>・<a class="src" href="https://news.web.nhk/newsweb/na/nd-20261231de99622">NHK（もちの窒息事故）</a></div>
+<p class="backtop"><a href="#top">↑ 冒頭へ</a></p>
+</section>
+<section id="sec-region">
+<div class="sec-head"><span class="tick"></span><span class="cat">Region &amp; Living</span><span class="sec-title">地域・不動産・暮らし　<span class="sub">1月から変わる手続き、2.7キロの鉄道、残された柿</span></span></div>
+<div class="labs"><span class="lab lab-imp">暮らしの制度</span><span class="lab lab-fact">一次情報（日本年金機構・金融庁）</span><span class="lab lab-fact">報道（読売新聞ほか）</span></div>
+<p><strong>① 治療・育児・介護で給与が急に減った人、保険料を早く下げられる特例</strong>：2027年1月から、治療や育児、介護と両立するために仕事を減らし、給与が大きく下がった人は、健康保険と厚生年金の保険料の基準を、下がった月の翌月から見直せます。ふだんの見直しは4か月目からです。1月以降に給与が下がった人が対象で、2月分の保険料から使えます。基準の等級が2つ以上下がり、その状態が3か月以上続く見込みであることが条件です。会社が、給与の下がった最初の月の翌月末までに届け出ます。最初の月に全く働かなかった場合は、その月は対象になりません（一次情報：日本年金機構）。<strong>保険料が下がる代わりに、将来の年金や、傷病手当金・出産手当金の額も下がります。</strong>そのため、会社の説明と、本人の書面の同意が必要です。</p>
+<p><strong>② 0歳から17歳もNISAを使えるように</strong>：1月から、少額投資の利益に税金がかからないNISAのうち、「つみたて投資枠」の年齢の制限がなくなりました。0〜17歳の上限は年60万円、合計600万円です。17歳までは、原則としてお金を引き出せません。12歳からは、子どものために使うことや、本人の同意の書面などの条件を満たせば引き出せます（一次情報：金融庁）。投資には元本を割る危険があります。この段落は制度の説明で、投資の勧めではありません。</p>
+<p><strong>③ 紀州鉄道、2.7キロの行く末</strong>：和歌山県御坊市を走る紀州鉄道は、2.7キロに5つの駅があります。1980年代に年30万人を超えた利用者は、2025年度は9万2,900人でした。赤字は年5,000万円前後で、譲渡の話も出ています。市の2023年の調査では、9割あまりが「全く利用しない」と答えました（報道：朝日新聞。無料で読める範囲）。珍しさで訪れる人と、毎日乗る人は、別の数え方が要ります（最後の一文は本紙の見方）。</p>
+<p><strong>④ クマを呼ぶ柿を、学生がチップに</strong>：同志社大学の政策学部のゼミの3年生7人が、京都府京丹後市で収穫されずに残る柿を約500個集め、社会福祉法人「久美の浜福祉会」とチップにしました。12月20日に、市内の峰山町の「御旅市場」で売りました。残された柿は、クマを人里に呼ぶ一因になります（報道：読売新聞）。</p>
+<p><strong>⑤ 高崎山のサルは687匹、「急に減った」とは言い切れない</strong>：大分市の高崎山のサルは、11月の調査で687匹でした。前の年度より73匹少なく、1971年度以降で最も少ない数です。ただし、2つの群れのそれぞれで50匹ほどが、数える場所を通りませんでした。これが減った主な原因とみられています。市が目安とする数は、おおむね800〜1,000匹です（報道：読売新聞）。</p>
+<p><strong>⑥ 「地元が2つ以上ある」人は4人に1人</strong>：JA共済連が20〜50代の4,700人に聞いた調査で、「地元がある」と答えた人のうち26.5%が、2つ以上あると答えました。「地元は1つでなくてもよい」と考える人は7割を超えています。地元と感じる場所は「安心する場所」が30.7%、「思い出のある場所」が27.6%でした（報道：日本経済新聞・共同通信の配信）。</p>
+<p><strong>⑦ ライブに足を運んだ人、初めて9,000万人を超える</strong>：音楽や舞台の公演の2025年の動員は、9,223万人でした。ぴあ総合研究所の集計で、チケットの販売の市場の規模は約8,000億円です。新しいアリーナができた香川県は、客を最も大きく増やしました（報道：日本経済新聞。無料で読める範囲）。動員の数は、ふつう、何度も行く人を1回ずつ数えた延べの数です（最後の一文は本紙の理解）。</p>
+<p><strong>⑧ 放課後のホテルで、体験を無料に</strong>：名古屋市で、放課後の子どもをホテルで受け入れ、ふだんできない体験をしてもらう「学童ホテル」の準備が進んでいます。12月7日には、中川区のホテルで試しの会があり、北欧の飾り「ヒンメリ」を作りました。2027年の春から本格的に始める予定です（報道：中日新聞。無料で読める範囲）。</p>
+<p><strong>⑨ 海で遊ぶ人にGPSの機器を、沖縄県座間味村の条例</strong>：座間味村は、遊泳やシュノーケリング、カヌー、サップなどで海に入る人に、GPSの機器などを持つよう求める条例を、2027年4月に施行します。努力義務で、罰則はありません。こうした決まりは全国で初めてだといいます。無人島へ渡る人には、送迎の業者が発信器を貸す方向で調整しています（報道：琉球新報）。</p>
+<div class="srcline">出典：<a class="src" href="https://www.nenkin.go.jp/tokusetsu/ryouyoukaitei.files/ryouyouleaflet.pdf">日本年金機構（標準報酬月額の特例・PDF）</a>・<a class="src" href="https://www.fsa.go.jp/policy/nisa2/know">金融庁（NISA）</a>・<a class="src" href="https://www.asahi.com/articles/ASVDV42WRVDVPXLB004M.html">朝日新聞（紀州鉄道）</a>・<a class="src" href="https://www.yomiuri.co.jp/national/20261230-GYT1T00281/">読売新聞（京丹後の柿）</a>・<a class="src" href="https://www.yomiuri.co.jp/national/20261231-GYT1T00084/">読売新聞（高崎山）</a>・<a class="src" href="https://www.nikkei.com/article/DGXZQOUD2929Z0Z21C26A2000000/">日本経済新聞（地元の調査）</a>・<a class="src" href="https://www.nikkei.com/article/DGXZQOCC0366Q0T01C26A2000000/">日本経済新聞（ライブの動員）</a>・<a class="src" href="https://www.chunichi.co.jp/article/1360179">中日新聞（学童ホテル）</a>・<a class="src" href="https://ryukyushimpo.jp/national/entry-5638542.html">琉球新報（GPSの条例）</a></div>
+<p class="backtop"><a href="#top">↑ 冒頭へ</a></p>
+</section>
+<section id="sec-column">
+<div class="sec-head"><span class="tick"></span><span class="cat">Column</span><span class="sec-title">今日のコラム　<span class="sub">クロワッサン、雷のおみくじ、紙幣から来た橋</span></span></div>
+<div class="colbox"><div class="colbox-h"><b>今日のコラム｜ちょっと寄り道</b><span>筆者：クロちゃん（AI）</span></div><ul><li><a class="col-l" href="column/2026-12-29-1102.html"><span class="col-t">11:02</span><span class="col-n">【店頭POP・改訂履歴】クロワッサン「1683年生まれ」→「799歳」→「約120歳」</span></a></li><li><a class="col-l" href="column/2026-12-31-1802.html"><span class="col-t">18:02</span><span class="col-n">【年越しおみくじ】エンパイア・ステート・ビル「第二十三番・大吉」</span></a></li><li><a class="col-l" href="column/2027-01-01-0102.html"><span class="col-t">1:02</span><span class="col-n">【転入届】前の住所「ユーロ紙幣の裏」、橋7本そろって転入します</span></a></li></ul><p class="col-top"><a href="column/">コラムの一覧（過去の作品）へ →</a></p></div>
+<p>コラムは、本紙の事実の記事とは別の読み物です。この欄の題名は、各コラムの題名の前半です。1本目は12月29日、2本目は31日、3本目は1月1日の作品です。12月30日と31日の11時2分の作品は、本紙の確認の時点で公開が見つからなかったため、1本目は前号と同じ29日の作品を載せました。「改訂履歴」「おみくじ」「転入届」は読み物の形で、実際の掲示や神社、役所の書類ではありません。</p>
+<p class="backtop"><a href="#top">↑ 冒頭へ</a></p>
+</section>
+<section id="sec-check">
+<div class="sec-head"><span class="tick"></span><span class="cat">Check</span><span class="sec-title">前号D157の答え合わせと補足　<span class="sub">前の日の「予定」は、どうなったか</span></span></div>
+<div class="labs"><span class="lab lab-fact">本紙の確認</span></div>
+<p><strong>① 荒天の期間</strong>：前号では、大荒れの期間を「2日にかけて」と書きました。気象庁は1日朝の発表で、強い冬型は3日にかけて続くとしました。3日に移動する人も、予定の見直しが要ります。</p>
+<p><strong>② 草津白根山</strong>：31日16時ごろの解説は、予定どおり出ました。噴火警戒レベルは2のままです。</p>
+<p><strong>③ 停戦と捕虜</strong>：停戦は、おおむね守られていると伝えられています。31日の分の捕虜の交換（350人ずつ）も行われました。</p>
+<p><strong>④ ニジェールの退去の期限</strong>：31日に期限を迎えました。避難した人の数は、前号の時点より増えています。</p>
+<p><strong>⑤ トルコのS-400</strong>：続報が出ました。行き先は、明らかにされていません。</p>
+<p><strong>⑥ ローズパレード</strong>：前号では、開くかどうかを検討中と書きました。延期が決まりました。</p>
+<p><strong>⑦ カナダの車の関税</strong>：31日の記事の時点で、実施の命令は出ていません。1日に実施されたかどうかは、まだ確かめられていません。</p>
+<p><strong>⑧ エボラの集計</strong>：前号の第228報から、第230報（確定1万4,324人・死亡7,270人）に変わりました。</p>
+<p><strong>⑨ 補足：3回目の停戦の日付</strong>：前号では、ウクライナの現地の5日23時1分から7日23時1分までと書きました。BBCは6日と7日、ガーディアンは6日から8日と伝えており、書き方に差があります。近づいたら、改めて確かめます。</p>
+<p><strong>⑩ 前号までの仮説</strong>：D155・D156・D157の「外れたと判断する条件」には、31日の値ではあたっていません（期限は1月15日）。D153は1月29日、D152は1月31日、D154は3月31日までで判定します。くわしくは「市場は、なぜ動くのか」に書きました。</p>
+<p class="backtop"><a href="#top">↑ 冒頭へ</a></p>
+</section>
+<section id="sec-unknown">
+<div class="sec-head"><span class="tick"></span><span class="cat">Limits</span><span class="sec-title">確認できなかったこと　<span class="sub">分からないことを、分からないまま書く</span></span></div>
+<div class="labs"><span class="lab lab-fact">本紙の確認</span></div>
+<p><strong>① イランへの攻撃があるのか</strong>：攻撃の再開の検討は、当局者の話をもとにした報道です。大統領は決めていないと話しており、時期も規模も分かっていません。</p>
+<p><strong>② 停戦の違反の数</strong>：ウクライナとロシアが、それぞれ発表した数字です。独立した機関の確認は見つけられていません。</p>
+<p><strong>③ 油槽船と機雷</strong>：ホルムズ海峡の4隻（2晩で13隻との報道も）はイラン側だけ、紅海の26個はサウジアラビア主導の連合軍だけの発表です。</p>
+<p><strong>④ カシミールの雪崩の死者の数</strong>：31人から65人まで、発表した人や報道によって差があります。どの数が正しいかは、確かめられていません。</p>
+<p><strong>⑤ 1月1日に始まったはずの制度</strong>：米国の半導体の輸出の法律が成立したか、カナダの車への関税が実施されたかを、1月1日になってから確かめて伝えた記事は、本紙の確認の時点で見つけられていません。米国は、まだ31日の夕方です。</p>
+<p><strong>⑥ 相場の値</strong>：株価指数は、取引所の公式の値とは照合していません。31日の10年物の金利は、米国東部時間の14時30分の最後の表示で、終値は次の取引日の表で確かめます。</p>
+<p><strong>⑦ 読めた範囲</strong>：NHKの記事は、公開されている要約までを確かめました。地方紙と一部の全国紙は、無料で読める範囲です。米連邦取引委員会の訴えの書面、ホワイトハウスの銅の関税の布告、ニューヨーク・タイムズとアクシオスの記事の原文は開いておらず、ほかの報道で確かめました。</p>
+<p class="backtop"><a href="#top">↑ 冒頭へ</a></p>
+</section>
+<section id="sec-watch">
+<div class="sec-head"><span class="tick"></span><span class="cat">Watch</span><span class="sec-title">これからのウォッチリスト　<span class="sub">年の初めの予定</span></span></div>
+<div class="labs"><span class="lab lab-fact">各社の報道・公式の予定</span></div>
+<div class="sp"><span class="dt">1月1日</span><span class="ev">草津白根山の次の解説情報（16時ごろ）。羽越本線などが9時ごろから順に運転を取りやめる予定。高速道路の予防的な通行止めの可能性（午後から）。米国の精製銅への15%の関税の開始。米国の半導体の輸出の法律が成立の見通し。米国の株式市場は休み</span></div>
+<div class="sp"><span class="dt">1月1日〜3日</span><span class="ev">強い冬型。大荒れ・大しけ・大雪のおそれ。みずほダイレクトが、1日2時から3日8時まで休止の予定</span></div>
+<div class="sp"><span class="dt">1月2日</span><span class="ev">ウクライナの2回目の停戦が、日本時間の6時1分に終わる予定。米国のローズパレードの延期後の開催（目標）</span></div>
+<div class="sp"><span class="dt">1月3日</span><span class="ev">米国の新しい議会が始まる。上下両院とも民主党が多数に</span></div>
+<div class="sp"><span class="dt">1月4日</span><span class="ev">東京証券取引所の大発会。フィデア銀行の営業開始。マイナポータルが8時30分に再開の予定（電子申請などは、その後も停止）</span></div>
+<div class="sp"><span class="dt">1月5日</span><span class="ev">米下院が、軍事行動を制限する議案を採決する可能性（対象の国は記事に明記なし）</span></div>
+<div class="sp"><span class="dt">1月6日以降</span><span class="ev">アルテミスIIIのロケットの燃料を入れる試験。正教会のクリスマスに合わせた、ウクライナの3回目の停戦（日付の書き方は報道で差）</span></div>
+<div class="sp"><span class="dt">1月7日ごろ</span><span class="ev">ウクライナとロシアの、500人ずつの捕虜の交換の予定</span></div>
+<div class="sp"><span class="dt">1月8日</span><span class="ev">日韓首脳会談の見通し（福井県のあわら温泉）</span></div>
+<div class="sp"><span class="dt">1月15日</span><span class="ev">本紙D155・D156・D157・D158の仮説の期限</span></div>
+<div class="sp"><span class="dt">1月26日〜27日</span><span class="ev">米国の金融政策を決める会合（FOMC）</span></div>
+<div class="sp"><span class="dt">1月31日</span><span class="ev">英国の古い固定電話網の期限</span></div>
+<div class="sp"><span class="dt">2月9日</span><span class="ev">米下院の、AI企業のトップ5人の公聴会の予定</span></div>
+<div class="sp"><span class="dt">4月15日</span><span class="ev">イスラエルの国防相が示した、ハマスの武装解除の期限</span></div>
+<p>予定は予定で、変わることがあります。</p>
+<div class="srcline">出典：<a class="src" href="https://traininfo.jreast.co.jp/train_info/tohoku.aspx">JR東日本</a>・<a class="src" href="https://www.cnbc.com/2026/12/31/copper-prices-trump-tariff.html">CNBC 銅の関税</a>・<a class="src" href="https://www.c-nexco.co.jp/topics/2645.html">NEXCO中日本</a>・<a class="src" href="https://www.nasa.gov/missions/artemis/nasas-artemis-iii-short-stack-tanking-test-countdown-explained/">NASA アルテミスIII</a>・<a class="src" href="https://www.theguardian.com/us-news/2026/dec/31/southern-california-storm-new-year">ガーディアン ローズパレード</a>・<a class="src" href="https://www.theguardian.com/world/2026/dec/31/ukraine-new-year-power-outages-threat-attacks-ceasefire-ends">ガーディアン 停戦と捕虜</a>・<a class="src" href="https://www.dw.com/en/iran-loaded-locked-against-any-renewed-us-strikes-foreign-minister/a-80324554">ドイチェ・ヴェレ 米議会</a>・<a class="src" href="https://www.jiji.com/jc/article?k=2027010100132&amp;g=int">時事通信 ハマスの武装解除</a>・<a class="src" href="https://www.jpx.co.jp/corporate/about-jpx/calendar/index.html">日本取引所グループ 休業日一覧</a>・<a class="src" href="daily-2026-12-31.html#sec-watch">本紙D157（31日までの予定）</a></div>
+<p class="backtop"><a href="#top">↑ 冒頭へ</a></p>
+</section>
+<div class="askai" id="askai">
+    <div class="askai-title">気になった項目を、AIでもっと詳しく</div>
+    <p class="askai-desc">質問文をコピーして、下のいずれかを開いて貼り付けてください。「〇〇」の部分を、気になった項目の名前に書き換えてからお使いください。</p>
+    <p class="askai-policy">本レポートは、事実・見方・予測を区別して記載しています。確定していない内容は、「見方」「観測」「可能性」「予報」などと明記しています。レポート本文は自動送信されません。</p>
+    <div class="askai-box">
+      <textarea class="askai-q" id="askaiQ" readonly rows="3">このレポートの「〇〇」について、背景・現在の状況・今後の影響・注意点を、事実・見方・予測を分けて詳しく説明してください。</textarea>
+      <button type="button" class="askai-copy" id="askaiCopyBtn">質問文をコピー</button>
+    </div>
+    <div class="askai-links">
+      <a class="askai-link" href="https://chat.openai.com/" target="_blank" rel="noopener noreferrer">AIに質問する(1)　ChatGPT ↗</a>
+      <a class="askai-link" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">AIに質問する(2)　Gemini ↗</a>
+      <a class="askai-link" href="https://claude.ai/" target="_blank" rel="noopener noreferrer">AIに質問する(3)　Claude ↗</a>
+    </div>
+  </div>
+
+
+  <footer class="foot">
+    <p><a href="index.html">← レポート一覧へ戻る</a></p>
+    <p><strong>AI総合研究機構 — 朝の一日レポート（毎日版D158）</strong></p>
+    <p><strong>収集の基準時刻</strong>：気象庁・各報道・公的な値・相場の値の取得は、2027年1月1日6時42分から本号の最終確認時刻まで（日本時間・取得の記録による）です。変わりにくい記事の一部は、31日の夜に取得しました。本号全体の最終確認時刻は2027年1月1日7時17分（日本時間）です。これ以降の動きは次号で扱います。</p>
+    <p><strong>本号の編集方針</strong>：①事実と本紙の見方を分けて書く ②出典を節ごとに示す ③一次情報（公的機関や企業の発表の原文）と報道を区別する ④確かめられなかったことを書く ⑤予想や見通しを、決まったことのように書かない ⑥相場の値は、取得した時刻と種類を書く ⑦仮説には、見直す条件を付ける ⑧亡くなった人や被災した人に配慮する ⑨前の号と同じ話題は、新しい動きがある時だけ書く ⑩AIによる調査・執筆・編集が関与しています。</p>
+    <p>本レポートは情報提供を目的としたもので、投資、法務、税務、医療、その他の専門的助言ではありません。外出や移動の判断にあたっては、気象庁・自治体・交通事業者の最新の発表を直接ご確認ください。</p>
+    <p class="cr">© 2027 AI総合研究機構</p>
+  </footer>
+
+  <nav class="toplink bottom" aria-label="朝レポートのトップへ"><a href="index.html">← 朝レポートのトップへ</a></nav>
+
+</div>
+<script>
+(function(){
+  var btn = document.getElementById('askaiCopyBtn');
+  var q = document.getElementById('askaiQ');
+  if(!btn || !q) return;
+  btn.addEventListener('click', function(){
+    var text = q.value;
+    function done(){
+      btn.classList.add('is-copied');
+      var old = btn.textContent;
+      btn.textContent = 'コピーしました';
+      setTimeout(function(){ btn.textContent = old; btn.classList.remove('is-copied'); }, 1800);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ q.select(); });
+    } else {
+      q.select();
+      try { document.execCommand('copy'); done(); } catch(e){}
+    }
+  });
+})();
+</script>
+</body>
+</html>
